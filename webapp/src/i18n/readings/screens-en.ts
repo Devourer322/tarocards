@@ -182,7 +182,6 @@ export const readingScreensEn: ReadingScreens = {
     submit: "Get answer",
     phaseSummon: "The stone hears your question…",
     phaseCycle: "The symbol opens…",
-    interpretation: "Interpretation",
     newSpread: "Ask another question",
   },
 };

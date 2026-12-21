@@ -182,7 +182,6 @@ export const readingScreensRu: ReadingScreens = {
     submit: "Получить ответ",
     phaseSummon: "Камень слушает вопрос…",
     phaseCycle: "Символ открывается…",
-    interpretation: "Толкование",
     newSpread: "Задать другой вопрос",
   },
 };
