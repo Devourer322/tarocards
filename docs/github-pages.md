@@ -19,9 +19,9 @@
 
 1. Создайте репозиторий на GitHub (без секретов в истории: только `docs/env.local.template`, не `.env.local`).
 2. В **Settings → Pages → Build and deployment** выберите **GitHub Actions**.
-3. Запушьте ветку `main` — workflow [`.github/workflows/deploy-github-pages.yml`](../.github/workflows/deploy-github-pages.yml) соберёт `webapp/out` и опубликует.
+3. Запушьте `master` или `main` — workflow [`.github/workflows/deploy-github-pages.yml`](../.github/workflows/deploy-github-pages.yml) соберёт `webapp/out` и опубликует.
 
-URL project site: `https://<owner>.github.io/<repo>/` (для репозитория `arcana` — `https://<owner>.github.io/arcana/`).
+URL project site: `https://<owner>.github.io/<repo>/` (для [tarocards](https://github.com/Devourer322/tarocards) — `https://devourer322.github.io/tarocards/`).
 
 ## Локальная проверка статики
 
