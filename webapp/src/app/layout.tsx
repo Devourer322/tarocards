@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { CosmicBackdrop } from "@/components/landing/CosmicBackdrop";
 import { AppProviders } from "@/components/providers/AppProviders";
+import { ASSETS } from "@/lib/assets";
 import "./globals.css";
 
 const dmSans = localFont({
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   description:
     "Free AI tarot reading, personalized daily horoscope, birth chart insights, and zodiac compatibility in one mystical experience.",
   openGraph: {
-    images: [{ url: "/assets/brand/preview.png" }],
+    images: [{ url: ASSETS.brand.preview }],
   },
 };
 
