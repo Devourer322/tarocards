@@ -3,7 +3,7 @@
  * Каталоги переносятся в `.export-stash/` (вне src/app), чтобы Next и tsc их не собирали.
  */
 import { spawnSync } from "node:child_process";
-import { access, mkdir, rename } from "node:fs/promises";
+import { access, cp, mkdir, rename, rm } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -46,8 +46,31 @@ async function moveAside(from, hidden) {
     process.exit(1);
   }
   await mkdir(dirname(hidden), { recursive: true });
-  await rename(from, hidden);
+  try {
+    await rename(from, hidden);
+  } catch (err) {
+    const code = err && typeof err === "object" && "code" in err ? err.code : undefined;
+    if (code !== "EPERM" && code !== "EXDEV" && code !== "EBUSY") {
+      throw err;
+    }
+    console.warn(`[build:pages] rename не удался (${String(code)}), копируем → ${hidden}`);
+    await cp(from, hidden, { recursive: true });
+    await rm(from, { recursive: true, force: true });
+  }
   return true;
+}
+
+async function restorePath(from, hidden) {
+  try {
+    await rename(hidden, from);
+  } catch (err) {
+    const code = err && typeof err === "object" && "code" in err ? err.code : undefined;
+    if (code !== "EPERM" && code !== "EXDEV" && code !== "EBUSY") {
+      throw err;
+    }
+    await cp(hidden, from, { recursive: true });
+    await rm(hidden, { recursive: true, force: true });
+  }
 }
 
 async function restore(from, hidden) {
@@ -57,7 +80,7 @@ async function restore(from, hidden) {
     process.exit(1);
   }
   await mkdir(dirname(from), { recursive: true });
-  await rename(hidden, from);
+  await restorePath(from, hidden);
 }
 
 async function hideForExport() {
@@ -86,11 +109,19 @@ function run(cmd, args) {
   return result.status === null ? 1 : result.status;
 }
 
+async function ensurePrismaClient() {
+  const clientEntry = resolve(webappRoot, "node_modules/.prisma/client/index.js");
+  if (await pathExists(clientEntry)) {
+    return 0;
+  }
+  return run("node", ["scripts/prisma-env.mjs", "generate"]);
+}
+
 async function main() {
   const moved = await hideForExport();
   let exitCode = 1;
   try {
-    exitCode = run("node", ["scripts/prisma-env.mjs", "generate"]);
+    exitCode = await ensurePrismaClient();
     if (exitCode !== 0) return;
 
     exitCode = run("npx", ["next", "build"]);

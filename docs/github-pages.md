@@ -48,4 +48,8 @@ npm run build:pages
 |---------|---------|
 | `dynamicParams` needs to be a **static boolean** | Не использовать `process.env` в segment config; `history/[id]` и `api` убираются скриптом `build-static-pages.mjs` |
 | Type error в `__id_disabled_for_export/page.tsx` | Stash должен быть **вне** `src/app` (каталог `webapp/.export-stash/`), иначе Next всё равно собирает маршрут |
+| `robots.txt` / `output: export` | В `robots.ts` и `sitemap.ts` нужен `export const dynamic = "force-static"` |
+| Локально `EPERM` при `rename` | Windows/IDE держит `src/app/api` — скрипт падает на `cp`+`rm`; на Linux CI это не воспроизводится |
+
+**Домен не нужен:** project site уже на `https://<user>.github.io/<repo>/` (у вас `https://devourer322.github.io/tarocards/`).
 | Warning Node.js 20 deprecated | Предупреждение runner; в workflow используется Node **22**, на exit code 1 не влияет |

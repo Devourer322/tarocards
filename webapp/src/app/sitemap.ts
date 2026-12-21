@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/seo/site";
 
+/** Статический export (GitHub Pages): metadata route должна быть force-static. */
+export const dynamic = "force-static";
+
 const publicPaths = [
   "/",
   "/numerology",
