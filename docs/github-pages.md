@@ -41,3 +41,10 @@ npm run build:pages
 |---------|------------|
 | `npm run build:pages` (корень или `webapp`) | Статический экспорт в `webapp/out` |
 | `npm run build` | Обычная продакшен-сборка Next (с API) |
+
+## CI: типичные ошибки
+
+| Симптом | Причина |
+|---------|---------|
+| `dynamicParams` needs to be a **static boolean** | В `page.tsx` нельзя `process.env` в segment config; для Pages маршрут `history/[id]` убирается в `build-static-pages.mjs` |
+| Warning Node.js 20 deprecated | Предупреждение runner; в workflow используется Node **22**, на exit code 1 не влияет |
