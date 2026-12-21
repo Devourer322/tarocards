@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import { getUserById, mapUserToPublic } from "@/lib/db/users";
-import { auth } from "@/auth";
+import { getSessionUserFromRequest } from "@/lib/auth/session";
 
-export async function GET() {
-  const session = await auth();
+export async function GET(request: Request) {
+  const sessionUser = await getSessionUserFromRequest(request);
 
-  if (!session?.user?.id) {
+  if (!sessionUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const user = await getUserById(session.user.id);
+  const user = await getUserById(sessionUser.id);
 
   if (!user) {
     return NextResponse.json({ error: "User not found" }, { status: 404 });

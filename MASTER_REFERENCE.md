@@ -25,6 +25,8 @@
 
 **Legacy:** корневой пакет `app` (`src/`) — заморожен, см. `docs/legacy/LEGACY_APP.md`.
 
+**Mobile:** `mobile/` — React Native CLI → `/api/*`, JWT (`/api/mobile/auth/*`), **19 практик** via `/api/readings/context` + `/api/readings/generate`. См. `mobile/README.md`, `docs/tasks/react_native_mobile_app_2026-12-21_1500/WAVE2_COMPLETE.md`.
+
 ## Practices (19 implemented)
 
 Список `readingId`: `webapp/src/lib/practices/implemented-readings.ts`

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { generateReadingText } from "@/lib/ai/generate-reading-text";
-import { getSessionUser } from "@/lib/auth/session";
+import { getSessionUserFromRequest } from "@/lib/auth/session";
 
 export async function POST(request: Request) {
-  const sessionUser = await getSessionUser();
+  const sessionUser = await getSessionUserFromRequest(request);
 
   if (!sessionUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

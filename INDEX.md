@@ -73,6 +73,14 @@ arcana/
 
 Корневые `npm run dev|build|start` → **`webapp/`**. См. [README.md](./README.md).
 
+## Mobile (React Native CLI, в разработке)
+
+- План и цикл M7: [`docs/tasks/react_native_mobile_app_2026-12-21_1500/README.md`](./docs/tasks/react_native_mobile_app_2026-12-21_1500/README.md)
+- Клиент: **`mobile/`** (React Native 0.89, `com.arcana.app`) — `npm run mobile:start` / `mobile:android`; главная с кнопкой профиля в шапке (как `SiteHeader` на web)
+- Бэкенд: Route Handlers + `POST /api/readings/context` (сборка расклада на сервере), `GET /api/astrology/birth-cities`
+- Auth: Bearer JWT — `/api/mobile/auth/*`; по умолчанию **гость** (`POST .../guest`), Google в профиле (привязка)
+- **19 практик** на Home — см. [WAVE2_COMPLETE.md](./docs/tasks/react_native_mobile_app_2026-12-21_1500/WAVE2_COMPLETE.md)
+
 ## GitHub / Pages
 
 - Игнор для публикации: [`.gitignore`](./.gitignore)

@@ -10,6 +10,7 @@ export type PublicUser = {
   subscriptionPlan: "FREE" | "PLUS" | "PRO";
   birthDate: string | null;
   createdAt: string;
+  isGuest: boolean;
 };
 
 export type MeResponse = {

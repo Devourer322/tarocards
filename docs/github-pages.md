@@ -18,8 +18,17 @@
 ## Первичная настройка репозитория
 
 1. Создайте репозиторий на GitHub (без секретов в истории: только `docs/env.local.template`, не `.env.local`).
-2. В **Settings → Pages → Build and deployment** выберите **GitHub Actions**.
-3. Запушьте `master` или `main` — workflow [`.github/workflows/deploy-github-pages.yml`](../.github/workflows/deploy-github-pages.yml) соберёт `webapp/out` и опубликует.
+2. Откройте **Settings → Pages** (для [tarocards](https://github.com/Devourer322/tarocards/settings/pages)).
+3. **Build and deployment → Source:** выберите **GitHub Actions** (не «Deploy from a branch»). Сохраните, если GitHub показывает кнопку Save.
+4. Запушьте `master` или `main` — workflow [`.github/workflows/deploy-github-pages.yml`](../.github/workflows/deploy-github-pages.yml) соберёт `webapp/out` и опубликует.
+
+### Deploy job: `Failed to create deployment (status: 404)`
+
+| Симптом | Что сделать |
+|---------|-------------|
+| `HttpError: Not Found` в `deploy-pages@v4` | В **Settings → Pages** включить источник **GitHub Actions** (шаг 3 выше), затем **Re-run all jobs** или пустой push |
+| Build зелёный, deploy красный | Код в порядке; GitHub API Pages для репо ещё не активирован |
+| Приватный репозиторий | Pages для private — по правилам вашего плана GitHub; при ограничении сделайте repo **Public** или используйте Vercel |
 
 URL project site: `https://<owner>.github.io/<repo>/` (для [tarocards](https://github.com/Devourer322/tarocards) — `https://devourer322.github.io/tarocards/`).
 

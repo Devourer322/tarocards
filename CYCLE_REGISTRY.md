@@ -14,6 +14,13 @@
 
 ---
 
+## 2026-12-21 — Мобильный клиент React Native CLI
+
+- **Decision**: Каталог `mobile/` (RN CLI, TypeScript); API остаётся в `webapp/`; для native auth — JWT access/refresh + `getSessionUserFromRequest`, web cookies без изменений поведения
+- **Why**: Избежать дублирования домена и WebView-оболочки; прецедент внешнего клиента — Telegram Mini App
+- **Changed**: `docs/tasks/react_native_mobile_app_2026-12-21_1500/*`, `INDEX.md` (план); реализация — отдельный инкремент
+- **Lesson**: Защищённые `/api/*` сейчас только на cookie — mobile блокируется без серверного трека auth
+
 ## 2026-12-09 — Базовые и продвинутые расклады на лендинге
 
 - **Decision**: Категория `core` — без входа и без списания кредита; остальные категории — blur до подписки Plus/Pro; `User.subscriptionPlan` в Prisma

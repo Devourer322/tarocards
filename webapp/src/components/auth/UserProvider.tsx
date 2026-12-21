@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useSession } from "next-auth/react";
 import type { Session } from "next-auth";
-import type { PublicUser } from "@/lib/db/users";
+import { isGuestUser, type PublicUser } from "@/lib/db/users";
 import { useUserStore } from "@/store/user";
 
 function mapSessionToUser(session: Session): PublicUser | null {
@@ -21,17 +21,22 @@ function mapSessionToUser(session: Session): PublicUser | null {
       ? session.user.createdAt.toISOString()
       : new Date().toISOString();
 
+  const googleId = session.user.googleId ?? null;
+  const email = session.user.email ?? null;
+  const telegramId = session.user.telegramId ?? null;
+
   return {
     id: session.user.id,
     username: session.user.username ?? session.user.name ?? "Seeker",
-    email: session.user.email ?? null,
-    googleId: session.user.googleId ?? null,
+    email,
+    googleId,
     avatarUrl: session.user.avatarUrl ?? session.user.image ?? null,
-    telegramId: session.user.telegramId ?? null,
+    telegramId,
     availablePractice: session.user.availablePractice ?? 2,
     subscriptionPlan: session.user.subscriptionPlan ?? "FREE",
     birthDate,
     createdAt,
+    isGuest: isGuestUser({ email, googleId, telegramId }),
   };
 }
 

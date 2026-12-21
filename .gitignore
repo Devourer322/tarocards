@@ -84,6 +84,16 @@ docs/debug/
 # Static export helper (if build aborted mid-flight)
 webapp/.export-stash/
 
+# --- React Native (mobile/) ---
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/.cxx/
+mobile/ios/Pods/
+mobile/ios/build/
+mobile/.bundle/
+mobile/dist/
+
 # --- Archives & accidental dumps ---
 *.zip
 *.7z

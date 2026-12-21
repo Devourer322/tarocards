@@ -19,7 +19,13 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
-    "test:telegram-init-data": "npx tsx --test src/lib/telegram/validate-init-data.test.ts"
+    "test:telegram-init-data": "npx tsx --test src/lib/telegram/validate-init-data.test.ts",
+    "test:mobile-auth": "npx tsx --test webapp/src/lib/auth/mobile-jwt.test.ts",
+    "test:reading-context": "npm --prefix webapp exec -- npx tsx --test src/lib/readings/build-reading-context.test.ts",
+    "mobile:start": "npm --prefix mobile start",
+    "mobile:android": "npm --prefix mobile run android",
+    "mobile:apk": "npm --prefix mobile run android:apk",
+    "mobile:install-debug": "npm --prefix mobile run android:install-debug"
   },
   "dependencies": {
     "@prisma/client": "^6.19.2",

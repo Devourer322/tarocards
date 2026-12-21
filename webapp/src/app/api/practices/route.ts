@@ -5,10 +5,10 @@ import {
   PracticeLimitError,
 } from "@/lib/db/practices";
 import type { PracticeResultPayload } from "@/lib/db/practice-category";
-import { getSessionUser } from "@/lib/auth/session";
+import { getSessionUserFromRequest } from "@/lib/auth/session";
 
-export async function GET() {
-  const sessionUser = await getSessionUser();
+export async function GET(request: Request) {
+  const sessionUser = await getSessionUserFromRequest(request);
 
   if (!sessionUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -20,7 +20,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const sessionUser = await getSessionUser();
+  const sessionUser = await getSessionUserFromRequest(request);
 
   if (!sessionUser) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
