@@ -1,0 +1,43 @@
+# GitHub Pages (статический превью)
+
+Каноническое приложение — SSR/API/PostgreSQL ([`webapp/README.md`](../webapp/README.md)). **GitHub Pages отдаёт только статику**, поэтому в CI используется `output: "export"`.
+
+## Что работает на Pages
+
+- Лендинг `/`
+- Каталоги `/numerology`, `/runes`, `/astrology`, `/horoscope`
+- Вёрстка, i18n, клиентские оверлеи практик (без ответа сервера)
+
+## Что не работает на Pages
+
+- `/api/*` (OAuth, AI, история, профиль)
+- Любые функции, завязанные на БД и секреты
+
+Для полного продакшена — Vercel, VPS + `npm run build` / `next start`, или аналог с Node и PostgreSQL.
+
+## Первичная настройка репозитория
+
+1. Создайте репозиторий на GitHub (без секретов в истории: только `docs/env.local.template`, не `.env.local`).
+2. В **Settings → Pages → Build and deployment** выберите **GitHub Actions**.
+3. Запушьте ветку `main` — workflow [`.github/workflows/deploy-github-pages.yml`](../.github/workflows/deploy-github-pages.yml) соберёт `webapp/out` и опубликует.
+
+URL project site: `https://<owner>.github.io/<repo>/` (для репозитория `arcana` — `https://<owner>.github.io/arcana/`).
+
+## Локальная проверка статики
+
+```cmd
+cd /d d:\arcana\webapp
+set GITHUB_PAGES=true
+set NEXT_PUBLIC_BASE_PATH=/arcana
+set NEXT_PUBLIC_SITE_URL=https://example.github.io/arcana
+npm run build:pages
+```
+
+Статика в `webapp\out\`. Просмотр через любой static server с учётом `basePath`.
+
+## Скрипты
+
+| Команда | Назначение |
+|---------|------------|
+| `npm run build:pages` (корень или `webapp`) | Статический экспорт в `webapp/out` |
+| `npm run build` | Обычная продакшен-сборка Next (с API) |

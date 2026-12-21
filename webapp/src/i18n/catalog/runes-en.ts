@@ -1,0 +1,28 @@
+import type { CatalogCardCopy } from "@/i18n/catalog/types";
+
+export const runesCatalogEn: Record<string, CatalogCardCopy> = {
+  fehu: { name: "Fehu", meta: "Wealth, cattle", detail: "F — mobile prosperity" },
+  uruz: { name: "Uruz", meta: "Strength", detail: "U — primal force" },
+  thurisaz: { name: "Thurisaz", meta: "Gateway", detail: "Þ — directed power" },
+  ansuz: { name: "Ansuz", meta: "Message", detail: "A — breath, insight" },
+  raidho: { name: "Raidho", meta: "Journey", detail: "R — rhythm, ride" },
+  kenaz: { name: "Kenaz", meta: "Torch", detail: "K — craft, clarity" },
+  gebo: { name: "Gebo", meta: "Gift", detail: "G — exchange" },
+  wunjo: { name: "Wunjo", meta: "Joy", detail: "W — harmony" },
+  hagalaz: { name: "Hagalaz", meta: "Hail", detail: "H — disruption" },
+  nauthiz: { name: "Nauthiz", meta: "Need", detail: "N — constraint" },
+  isa: { name: "Isa", meta: "Ice", detail: "I — stillness" },
+  jera: { name: "Jera", meta: "Harvest", detail: "J — cycles" },
+  eihwaz: { name: "Eihwaz", meta: "Yew", detail: "EI — endurance" },
+  perthro: { name: "Perthro", meta: "Fate", detail: "P — hidden lot" },
+  algiz: { name: "Algiz", meta: "Protection", detail: "Z — sanctuary" },
+  sowilo: { name: "Sowilo", meta: "Sun", detail: "S — victory" },
+  tiwaz: { name: "Tiwaz", meta: "Justice", detail: "T — honor" },
+  berkano: { name: "Berkano", meta: "Growth", detail: "B — birthing" },
+  ehwaz: { name: "Ehwaz", meta: "Partnership", detail: "E — trust" },
+  mannaz: { name: "Mannaz", meta: "Self", detail: "M — humanity" },
+  laguz: { name: "Laguz", meta: "Water", detail: "L — flow" },
+  ingwaz: { name: "Ingwaz", meta: "Seed", detail: "NG — gestation" },
+  dagaz: { name: "Dagaz", meta: "Dawn", detail: "D — breakthrough" },
+  othala: { name: "Othala", meta: "Heritage", detail: "O — ancestral home" },
+};

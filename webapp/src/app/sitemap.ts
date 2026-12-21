@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/lib/seo/site";
+
+const publicPaths = [
+  "/",
+  "/numerology",
+  "/runes",
+  "/astrology",
+  "/horoscope",
+] as const;
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+  const base = siteConfig.url.replace(/\/$/, "");
+
+  return publicPaths.map((path) => ({
+    url: path === "/" ? base : `${base}${path}`,
+    lastModified,
+    changeFrequency: path === "/" ? "weekly" : "monthly",
+    priority: path === "/" ? 1 : 0.7,
+  }));
+}

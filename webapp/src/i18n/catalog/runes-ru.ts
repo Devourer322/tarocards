@@ -1,0 +1,28 @@
+import type { CatalogCardCopy } from "@/i18n/catalog/types";
+
+export const runesCatalogRu: Record<string, CatalogCardCopy> = {
+  fehu: { name: "Феху", meta: "Достаток, скот", detail: "F — движимое благополучие" },
+  uruz: { name: "Уруз", meta: "Сила", detail: "U — первичная мощь" },
+  thurisaz: { name: "Турисаз", meta: "Порог", detail: "Þ — направленная сила" },
+  ansuz: { name: "Ансуз", meta: "Послание", detail: "A — дыхание, озарение" },
+  raidho: { name: "Райдо", meta: "Путь", detail: "R — ритм, движение" },
+  kenaz: { name: "Кеназ", meta: "Факел", detail: "K — ремесло, ясность" },
+  gebo: { name: "Гебо", meta: "Дар", detail: "G — обмен" },
+  wunjo: { name: "Вуньо", meta: "Радость", detail: "W — гармония" },
+  hagalaz: { name: "Хагалаз", meta: "Град", detail: "H — встряска" },
+  nauthiz: { name: "Наутиз", meta: "Нужда", detail: "N — ограничение" },
+  isa: { name: "Иса", meta: "Лёд", detail: "I — покой" },
+  jera: { name: "Йера", meta: "Урожай", detail: "J — циклы" },
+  eihwaz: { name: "Эйваз", meta: "Тис", detail: "EI — стойкость" },
+  perthro: { name: "Перт", meta: "Судьба", detail: "P — скрытый жребий" },
+  algiz: { name: "Альгиз", meta: "Защита", detail: "Z — убежище" },
+  sowilo: { name: "Совило", meta: "Солнце", detail: "S — победа" },
+  tiwaz: { name: "Тейваз", meta: "Справедливость", detail: "T — честь" },
+  berkano: { name: "Беркана", meta: "Рост", detail: "B — рождение" },
+  ehwaz: { name: "Эваз", meta: "Союз", detail: "E — доверие" },
+  mannaz: { name: "Манназ", meta: "Человек", detail: "M — человечность" },
+  laguz: { name: "Лагуз", meta: "Вода", detail: "L — поток" },
+  ingwaz: { name: "Ингуз", meta: "Семя", detail: "NG — созревание" },
+  dagaz: { name: "Дагаз", meta: "Рассвет", detail: "D — прорыв" },
+  othala: { name: "Отила", meta: "Род", detail: "O — наследие предков" },
+};

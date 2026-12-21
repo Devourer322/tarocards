@@ -1,0 +1,94 @@
+# See https://help.github.com/articles/ignoring-files/
+
+# --- Dependencies ---
+node_modules/
+**/node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# --- Build / Next.js ---
+.next/
+**/.next/
+out/
+**/out/
+/build
+**/build
+.turbo/
+**/.turbo/
+
+# --- Testing ---
+/coverage
+**/coverage/
+playwright-report/
+**/playwright-report/
+test-results/
+**/test-results/
+blob-report/
+**/blob-report/
+last-run.json
+
+# --- Env & secrets ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+!docs/env.local.template
+
+# --- Tooling caches ---
+*.tsbuildinfo
+**/*.tsbuildinfo
+.eslintcache
+.cache/
+**/.cache/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- IDE / editor ---
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# --- Deploy (Vercel etc.) ---
+.vercel/
+**/.vercel/
+
+# --- TLS / debug logs ---
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- Prisma local DB ---
+*.db
+*.db-journal
+
+# --- M7 / agent local data ---
+.m7/
+m7-cycles/
+memory-bank/
+docs/debug/
+
+# Static export helper (if build aborted mid-flight)
+webapp/src/app/__api_disabled_for_export/
+
+# --- Archives & accidental dumps ---
+*.zip
+*.7z
+*.rar
+
+# --- next-env.d.ts (generated; re-created by next) ---
+next-env.d.ts
+**/next-env.d.ts

@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+:root {
+  --background: #07050f;
+  --foreground: #e8e0f0;
+  --gold: #c9a227;
+  --gold-light: #e8c547;
+  --purple-deep: #1a0f2e;
+  --purple-mid: #3d1f6e;
+  --purple-glow: #7b3fbf;
+  --mystic-accent: #9b6fd4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-purple-deep: var(--purple-deep);
+  --color-purple-mid: var(--purple-mid);
+  --color-purple-glow: var(--purple-glow);
+  --color-mystic-accent: var(--mystic-accent);
+  --font-display: var(--font-cinzel);
+  --font-body: var(--font-cormorant);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-cormorant), Georgia, serif;
+  overflow-x: hidden;
+}
+
+body.telegram-mini-app {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: rgba(201, 162, 39, 0.35);
+  color: #fff;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--duration, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+.mystic-gradient-text {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 40%, var(--mystic-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.splash-subtitle {
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+
+.splash-title {
+  display: block;
+  padding: 0.2em 0.1em;
+  line-height: 1.35;
+  letter-spacing: 0.15em;
+  text-indent: 0.15em;
+  overflow: visible;
+}
+
+.mystic-border {
+  border: 1px solid rgba(201, 162, 39, 0.25);
+  background: linear-gradient(135deg, rgba(26, 15, 46, 0.8) 0%, rgba(13, 10, 20, 0.9) 100%);
+  backdrop-filter: blur(12px);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(201, 162, 39, 0.15), 0 0 60px rgba(123, 63, 191, 0.1);
+}
+
+.glow-gold:hover {
+  box-shadow: 0 0 30px rgba(201, 162, 39, 0.3), 0 0 80px rgba(123, 63, 191, 0.2);
+}
+
+.mystic-scroll,
+.practice-picker-scroll {
+  color-scheme: dark;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(155, 111, 212, 0.45) rgba(7, 5, 15, 0.35);
+}
+
+.mystic-scroll::-webkit-scrollbar,
+.practice-picker-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mystic-scroll::-webkit-scrollbar-track,
+.practice-picker-scroll::-webkit-scrollbar-track {
+  margin-block: 10px;
+  border-radius: 999px;
+  background: rgba(7, 5, 15, 0.25);
+}
+
+.mystic-scroll::-webkit-scrollbar-thumb,
+.practice-picker-scroll::-webkit-scrollbar-thumb {
+  border: 1px solid rgba(201, 162, 39, 0.12);
+  border-radius: 999px;
+  background-color: rgba(123, 63, 191, 0.42);
+  background-clip: padding-box;
+}
+
+.mystic-scroll::-webkit-scrollbar-thumb:hover,
+.practice-picker-scroll::-webkit-scrollbar-thumb:hover {
+  border-color: rgba(201, 162, 39, 0.28);
+  background-color: rgba(201, 162, 39, 0.38);
+}
+
+.mystic-scroll::-webkit-scrollbar-thumb:active,
+.practice-picker-scroll::-webkit-scrollbar-thumb:active {
+  background-color: rgba(201, 162, 39, 0.52);
+}
+
+.mystic-scroll::-webkit-scrollbar-button,
+.mystic-scroll::-webkit-scrollbar-corner,
+.practice-picker-scroll::-webkit-scrollbar-button,
+.practice-picker-scroll::-webkit-scrollbar-corner {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@media (min-width: 768px) {
+  .scroll-invisible-web {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+
+  .scroll-invisible-web::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+
+  .scroll-invisible-web::-webkit-scrollbar-track,
+  .scroll-invisible-web::-webkit-scrollbar-thumb {
+    display: none !important;
+    background: transparent !important;
+  }
+}

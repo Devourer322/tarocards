@@ -1,0 +1,19 @@
+---
+description: M7 project knowledge system — reference files index
+alwaysApply: true
+---
+# M7 Project Knowledge
+
+Before starting a task, read the relevant reference file:
+
+| File | Contains | When to read |
+|------|----------|--------------|
+| `INDEX.md` | Project map — modules, entry points, key systems | Any task — start here |
+| `MASTER_REFERENCE.md` | Full architecture — all tools, deps, data files | Architecture work, new systems, deep changes |
+| `CODING_STANDARDS.md` | Project conventions — tool structure, naming, error handling, anti-patterns | Writing or reviewing code |
+| `CYCLE_REGISTRY.md` | Decision history — what was done, why, lessons learned, ADRs | Before making architectural decisions |
+
+After completing a task, update the relevant file:
+- Added a module/tool → update INDEX.md and MASTER_REFERENCE.md
+- Made an architectural decision → append to CYCLE_REGISTRY.md
+- Established a new pattern or convention → append to CODING_STANDARDS.md

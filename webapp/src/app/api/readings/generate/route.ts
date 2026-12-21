@@ -1,0 +1,37 @@
+import { NextResponse } from "next/server";
+import { generateReadingText } from "@/lib/ai/generate-reading-text";
+import { getSessionUser } from "@/lib/auth/session";
+import { defaultLocale, isLocale } from "@/i18n/locales";
+
+export async function POST(request: Request) {
+  const sessionUser = await getSessionUser();
+
+  if (!sessionUser) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  let body: { readingId?: string; context?: unknown; locale?: string };
+
+  try {
+    body = (await request.json()) as {
+      readingId?: string;
+      context?: unknown;
+      locale?: string;
+    };
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  if (!body.readingId || typeof body.readingId !== "string") {
+    return NextResponse.json({ error: "readingId is required" }, { status: 400 });
+  }
+
+  const locale = isLocale(body.locale) ? body.locale : defaultLocale;
+  const result = await generateReadingText(body.readingId, body.context ?? {}, locale);
+
+  if (!result) {
+    return NextResponse.json({ error: "Invalid reading context" }, { status: 400 });
+  }
+
+  return NextResponse.json(result);
+}

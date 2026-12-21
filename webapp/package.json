@@ -1,0 +1,58 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "clean": "node scripts/clean-next.mjs",
+    "dev": "next dev",
+    "dev:turbo": "next dev --turbopack",
+    "sync:local": "npm run assets:sync && npm run fonts:sync",
+    "dev:fresh": "npm run clean && npm run sync:local && npm run dev",
+    "fonts:sync": "node scripts/sync-fonts.mjs",
+    "build": "node scripts/prisma-env.mjs generate && next build",
+    "build:pages": "node scripts/build-static-pages.mjs",
+    "postinstall": "node scripts/prisma-env.mjs generate",
+    "db:generate": "node scripts/prisma-env.mjs generate",
+    "db:push": "node scripts/prisma-env.mjs db push",
+    "db:check": "node scripts/db-check.mjs",
+    "db:dev-premium": "node scripts/set-dev-subscription.mjs PRO",
+    "db:dev-subscription": "node scripts/set-dev-subscription.mjs",
+    "start": "next start",
+    "lint": "next lint",
+    "assets:sync": "node scripts/download-assets.mjs",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "test:smoke": "playwright test tests/e2e/migration-smoke.spec.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "@fontsource-variable/playfair-display": "^5.2.5",
+    "@fontsource/cinzel": "^5.2.5",
+    "@prisma/client": "^6.19.2",
+    "framer-motion": "^12.42.2",
+    "openai": "^6.48.0",
+    "lucide-react": "^1.84.0",
+    "next": "16.2.10",
+    "next-auth": "^5.0.0-beta.32",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "@tailwindcss/postcss": "^4",
+    "postcss": "^8",
+    "prisma": "^6.19.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "prisma": {
+    "schema": "../prisma/schema.prisma"
+  }
+}

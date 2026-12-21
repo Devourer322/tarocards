@@ -1,0 +1,20 @@
+# Локальный PostgreSQL для arcana (webapp + Prisma).
+# Порт хоста 5433 — на Windows 5432 часто занят службой PostgreSQL; приложение ходит на 5433.
+# После запуска в webapp/.env.local:
+#   DATABASE_URL=postgresql://arcana:arcana@127.0.0.1:5433/arcana
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: arcana-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: arcana
+      POSTGRES_PASSWORD: arcana
+      POSTGRES_DB: arcana
+    ports:
+      - "5433:5432"
+    volumes:
+      - arcana_pg_data:/var/lib/postgresql/data
+
+volumes:
+  arcana_pg_data:

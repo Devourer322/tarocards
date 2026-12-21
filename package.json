@@ -1,0 +1,45 @@
+{
+  "name": "arcana",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix webapp run dev",
+    "db:up": "docker compose up -d postgres",
+    "db:push": "npm --prefix webapp run db:push",
+    "build": "npm --prefix webapp run build",
+    "build:pages": "npm --prefix webapp run build:pages",
+    "start": "npm --prefix webapp run start",
+    "test:smoke": "npm --prefix webapp run test:smoke",
+    "dev:legacy": "next dev",
+    "dev:backend": "next dev -p 3001",
+    "build:legacy": "prisma generate && next build",
+    "start:legacy": "next start",
+    "lint": "eslint",
+    "postinstall": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "test:telegram-init-data": "npx tsx --test src/lib/telegram/validate-init-data.test.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.2",
+    "framer-motion": "^12.42.2",
+    "next": "16.2.10",
+    "next-auth": "^5.0.0-beta.32",
+    "openai": "^6.48.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "prisma": "^6.19.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

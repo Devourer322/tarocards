@@ -1,0 +1,59 @@
+// Prisma schema for Аркана
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator client_webapp {
+  provider = "prisma-client-js"
+  output   = "../webapp/node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PracticeType {
+  TAROT        @map("Таро")
+  NUMEROLOGY   @map("Нумерология")
+  ASTROLOGY    @map("Астрология")
+  RUNES        @map("Руны")
+}
+
+enum SubscriptionPlan {
+  FREE @map("free")
+  PLUS @map("plus")
+  PRO  @map("pro")
+}
+
+model User {
+  id                String     @id @default(cuid())
+  username          String     @unique
+  email             String?    @unique
+  googleId          String?    @unique @map("google_id")
+  avatarUrl         String?    @map("avatar_url")
+  telegramId        String?    @unique @map("telegram_id")
+  availablePractice Int               @default(2) @map("available_practice")
+  subscriptionPlan  SubscriptionPlan  @default(FREE) @map("subscription_plan")
+  createdAt         DateTime          @default(now()) @map("created_at")
+  birthDate         DateTime?  @map("birth_date")
+  practices         Practice[]
+
+  @@map("users")
+}
+
+model Practice {
+  id         String       @id @default(cuid())
+  practiceId String       @map("practice_id")
+  type       PracticeType
+  userId     String       @map("user_id")
+  result     Json
+  createdAt  DateTime     @default(now()) @map("created_at")
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([practiceId])
+  @@map("practices")
+}

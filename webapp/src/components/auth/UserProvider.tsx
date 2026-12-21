@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect } from "react";
+import { useSession } from "next-auth/react";
+import type { Session } from "next-auth";
+import type { PublicUser } from "@/lib/db/users";
+import { useUserStore } from "@/store/user";
+
+function mapSessionToUser(session: Session): PublicUser | null {
+  if (!session.user?.id) {
+    return null;
+  }
+
+  const birthDate =
+    session.user.birthDate instanceof Date
+      ? session.user.birthDate.toISOString()
+      : null;
+
+  const createdAt =
+    session.user.createdAt instanceof Date
+      ? session.user.createdAt.toISOString()
+      : new Date().toISOString();
+
+  return {
+    id: session.user.id,
+    username: session.user.username ?? session.user.name ?? "Seeker",
+    email: session.user.email ?? null,
+    googleId: session.user.googleId ?? null,
+    avatarUrl: session.user.avatarUrl ?? session.user.image ?? null,
+    telegramId: session.user.telegramId ?? null,
+    availablePractice: session.user.availablePractice ?? 2,
+    subscriptionPlan: session.user.subscriptionPlan ?? "FREE",
+    birthDate,
+    createdAt,
+  };
+}
+
+export function UserProvider({ children }: { children: React.ReactNode }) {
+  const { data: session, status } = useSession();
+  const fetchMe = useUserStore((state) => state.fetchMe);
+  const setUser = useUserStore((state) => state.setUser);
+  const completePostLoginFlow = useUserStore((state) => state.completePostLoginFlow);
+
+  useEffect(() => {
+    if (status === "loading") {
+      return;
+    }
+
+    if (status === "authenticated" && session) {
+      const sessionUser = mapSessionToUser(session);
+
+      if (sessionUser) {
+        setUser(sessionUser);
+      }
+
+      void fetchMe().then((user) => {
+        if (user) {
+          completePostLoginFlow();
+        }
+      });
+      return;
+    }
+
+    setUser(null);
+    useUserStore.setState({ isLoading: false });
+  }, [status, session, fetchMe, setUser, completePostLoginFlow]);
+
+  return children;
+}
