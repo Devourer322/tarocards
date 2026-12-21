@@ -1,23 +1,24 @@
 /**
  * Статическая сборка для GitHub Pages: API и динамические маршруты несовместимы с output: "export".
- * Временно убираем каталоги из app router, затем next build → out/
+ * Каталоги переносятся в `.export-stash/` (вне src/app), чтобы Next и tsc их не собирали.
  */
 import { spawnSync } from "node:child_process";
-import { access, rename } from "node:fs/promises";
+import { access, mkdir, rename } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const webappRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const stashRoot = resolve(webappRoot, ".export-stash");
 
-/** from (в app) → hidden (рядом, в .gitignore) */
+/** from (в app router) → hidden (вне src/) */
 const EXPORT_HIDES = [
   {
     from: resolve(webappRoot, "src/app/api"),
-    hidden: resolve(webappRoot, "src/app/__api_disabled_for_export"),
+    hidden: resolve(stashRoot, "app-api"),
   },
   {
     from: resolve(webappRoot, "src/app/history/[id]"),
-    hidden: resolve(webappRoot, "src/app/history/__id_disabled_for_export"),
+    hidden: resolve(stashRoot, "history-id"),
   },
 ];
 
@@ -39,9 +40,12 @@ async function moveAside(from, hidden) {
     process.exit(1);
   }
   if (await pathExists(hidden)) {
-    console.error(`[build:pages] Уже существует ${hidden} — удалите вручную или восстановите проект.`);
+    console.error(
+      `[build:pages] Уже существует ${hidden}. Удалите webapp/.export-stash и повторите.`,
+    );
     process.exit(1);
   }
+  await mkdir(dirname(hidden), { recursive: true });
   await rename(from, hidden);
   return true;
 }
@@ -52,6 +56,7 @@ async function restore(from, hidden) {
     console.error(`[build:pages] Конфликт при восстановлении ${from}`);
     process.exit(1);
   }
+  await mkdir(dirname(from), { recursive: true });
   await rename(hidden, from);
 }
 

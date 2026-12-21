@@ -82,8 +82,7 @@ memory-bank/
 docs/debug/
 
 # Static export helper (if build aborted mid-flight)
-webapp/src/app/__api_disabled_for_export/
-webapp/src/app/history/__id_disabled_for_export/
+webapp/.export-stash/
 
 # --- Archives & accidental dumps ---
 *.zip

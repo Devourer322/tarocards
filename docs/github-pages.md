@@ -46,5 +46,6 @@ npm run build:pages
 
 | Симптом | Причина |
 |---------|---------|
-| `dynamicParams` needs to be a **static boolean** | В `page.tsx` нельзя `process.env` в segment config; для Pages маршрут `history/[id]` убирается в `build-static-pages.mjs` |
+| `dynamicParams` needs to be a **static boolean** | Не использовать `process.env` в segment config; `history/[id]` и `api` убираются скриптом `build-static-pages.mjs` |
+| Type error в `__id_disabled_for_export/page.tsx` | Stash должен быть **вне** `src/app` (каталог `webapp/.export-stash/`), иначе Next всё равно собирает маршрут |
 | Warning Node.js 20 deprecated | Предупреждение runner; в workflow используется Node **22**, на exit code 1 не влияет |
