@@ -14,6 +14,20 @@
 
 ---
 
+## 2026-12-22 — Premium / free бейджи (mobile + API)
+
+- **Decision**: SSOT `reading-access-catalog.ts`; `GET /api/readings/access`; daily/weekly по истории `practice`; премиум без бейджей
+- **Why**: Прозрачный free vs Plus/Pro; большинство практик premium_only
+- **Changed**: webapp readings API, mobile PracticeCategoryScreen / PracticeScreen, docs/tasks/mobile_premium_access_labels_2026-12-22_1546
+- **Lesson**: Лимит `availablePractice` заменён продуктово на каталог + daily/weekly; кредиты — legacy для старых сценариев
+
+## 2026-12-22 — Визуалы mobile: bundled assets из web
+
+- **Decision**: Растр (таро, mystic jpg) — копия `webapp/public/` в `mobile/assets/`, `require()` по `cardId`; не загрузка изображений с `API_BASE_URL` и без media API
+- **Why**: Офлайн-ready колода, нет зависимости от dev-сервера и cleartext; API оставляем только для id расклада (`resultExtras`)
+- **Changed**: `docs/tasks/mobile_reading_visuals_parity_2026-12-22_1133/*` (SOLUTION v2, ADR)
+- **Lesson**: «Визуал через API» путало доставку файлов с бизнес-контекстом расклада
+
 ## 2026-12-21 — Мобильный клиент React Native CLI
 
 - **Decision**: Каталог `mobile/` (RN CLI, TypeScript); API остаётся в `webapp/`; для native auth — JWT access/refresh + `getSessionUserFromRequest`, web cookies без изменений поведения

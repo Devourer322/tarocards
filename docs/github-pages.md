@@ -32,6 +32,14 @@
 
 URL project site: `https://<owner>.github.io/<repo>/` (для [tarocards](https://github.com/Devourer322/tarocards) — `https://devourer322.github.io/tarocards/`).
 
+### 404 на `/assets/*` с корня `github.io` (без `/tarocards/`)
+
+**Причина:** при Project Pages приложение живёт в подкаталоге репозитория. `basePath` в `next.config.ts` префиксует только маршруты Next и `_next/static`. Пути вида `src="/assets/..."` в JSX — это URL **от корня домена**, браузер запрашивает `https://<user>.github.io/assets/...`, а файлы лежат в `https://<user>.github.io/<repo>/assets/...`.
+
+**Исправление:** все ссылки на `public/assets` проходят через `withBasePath()` ([`webapp/src/lib/base-path.ts`](../webapp/src/lib/base-path.ts), [`assets.ts`](../webapp/src/lib/assets.ts)). В CI уже задано `NEXT_PUBLIC_BASE_PATH=/<repo>` (см. workflow).
+
+Задача M7: [`docs/tasks/github_pages_assets_basepath_2026-12-21_1801/`](./tasks/github_pages_assets_basepath_2026-12-21_1801/README.md).
+
 ## Локальная проверка статики
 
 ```cmd

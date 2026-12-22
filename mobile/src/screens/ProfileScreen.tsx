@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAuth } from '../auth/AuthContext';
+import type { RootStackParamList } from '../navigation/types';
 
 export function ProfileScreen() {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { user, loading, isGuest, signInWithGoogle, signOut } = useAuth();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -59,6 +63,11 @@ export function ProfileScreen() {
         </View>
       ) : null}
 
+      <Pressable style={styles.linkRow} onPress={() => navigation.navigate('History')}>
+        <Text style={styles.linkRowTitle}>История раскладов</Text>
+        <Text style={styles.linkChevron}>›</Text>
+      </Pressable>
+
       <Pressable style={styles.button} onPress={() => void signOut()}>
         <Text style={styles.buttonText}>{isGuest ? 'Новый гостевой профиль' : 'Выйти'}</Text>
       </Pressable>
@@ -98,6 +107,19 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: { color: '#1a1028', fontWeight: '600' },
   error: { marginTop: 12, color: '#ff8a8a' },
+  linkRow: {
+    marginTop: 20,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    backgroundColor: '#1a1028',
+    borderWidth: 1,
+    borderColor: 'rgba(212, 165, 116, 0.25)',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  linkRowTitle: { flex: 1, color: '#f5e6c8', fontSize: 16, fontWeight: '600' },
+  linkChevron: { color: '#d4a574', fontSize: 22 },
   button: {
     marginTop: 24,
     backgroundColor: '#3a2558',

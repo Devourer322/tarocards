@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "sync-assets": "node scripts/sync-reading-assets.mjs",
     "android": "react-native run-android",
     "android:assemble-debug": "cd android && gradlew.bat assembleDebug",
     "android:apk": "npm run android:assemble-debug && node scripts/copy-debug-apk.mjs",

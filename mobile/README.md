@@ -2,7 +2,13 @@
 
 Клиент Android/iOS для [webapp](../webapp/). API и авторизация — те же Route Handlers, для native — JWT (`/api/mobile/auth/*`). При первом запуске создаётся **гостевая** сессия (`POST /api/mobile/auth/guest`); вход через Google — в **Профиле** (привязка переносит гостевую историю).
 
-**Практики:** все **19** id из `webapp/src/lib/practices/implemented-readings.ts` — каталог `src/practices/practice-catalog.ts`. Расклад собирается на сервере (`POST /api/readings/context`), затем `generate` + сохранение в историю.
+**Практики:** все **19** id из `webapp/src/lib/practices/implemented-readings.ts` — каталог `src/practices/practice-catalog.ts`. Расклад собирается на сервере (`POST /api/readings/context`), затем `generate` + сохранение в историю. **Картинки таро** — локально в `assets/readings/tarot/` (копия `webapp/public/tarot`).
+
+После обновления колоды на web:
+
+```bash
+npm run mobile:sync-assets
+```
 
 ## Требования
 
@@ -30,6 +36,7 @@ npm run mobile:android
 ## Debug APK (телефон по USB)
 
 ```bash
+npm run mobile:sync-assets
 # Сборка (~15 мин первая) + копия в mobile/dist/
 npm run mobile:apk
 
@@ -49,6 +56,8 @@ API_BASE_URL=http://192.168.x.x:3000
 
 ## Troubleshooting
 
+- **Unable to load script**: у **debug** по умолчанию JS не в APK, нужен **Metro** (`npm run mobile:start`) и `adb reverse tcp:8081 tcp:8081`, либо сборка с бандлом внутри (`assembleDebug` после правки `debuggableVariants` в `android/app/build.gradle` — сейчас бандл упаковывается в `app-debug.apk`). Без Metro и без бандла в APK приложение не стартует.
+- **No apps connected** в Metro: запустите приложение через `npx react-native run-android --no-packager --port 8081` при уже работающем Metro.
 - **Cleartext / HTTP**: включён только в `debug` (`usesCleartextTraffic`).
 - **401 на практиках**: проверьте `MOBILE_AUTH_ENABLED` (не `false`) и совпадение Google client id.
 - **Health «недоступен»**: webapp не запущен или неверный `API_BASE_URL`.

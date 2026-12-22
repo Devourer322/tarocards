@@ -221,3 +221,17 @@ export async function savePractice(
     body: JSON.stringify({ practiceId, result }),
   });
 }
+
+export type ReadingAccessUi = {
+  badge: string | null;
+  canStart: boolean;
+  blockMessage: string | null;
+  requiresPremium?: boolean;
+};
+
+export type ReadingAccessMap = Record<string, ReadingAccessUi>;
+
+export async function fetchReadingAccess(): Promise<ReadingAccessMap> {
+  const data = await apiFetch<{ access: ReadingAccessMap }>('/api/readings/access');
+  return data.access;
+}

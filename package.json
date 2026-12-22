@@ -22,10 +22,13 @@
     "test:telegram-init-data": "npx tsx --test src/lib/telegram/validate-init-data.test.ts",
     "test:mobile-auth": "npx tsx --test webapp/src/lib/auth/mobile-jwt.test.ts",
     "test:reading-context": "npm --prefix webapp exec -- npx tsx --test src/lib/readings/build-reading-context.test.ts",
+    "test:reading-access": "npm --prefix webapp exec -- npx tsx --test src/lib/readings/reading-access-catalog.test.ts",
+    "mobile:sync-assets": "npm --prefix mobile run sync-assets",
     "mobile:start": "npm --prefix mobile start",
     "mobile:android": "npm --prefix mobile run android",
     "mobile:apk": "npm --prefix mobile run android:apk",
-    "mobile:install-debug": "npm --prefix mobile run android:install-debug"
+    "mobile:install-debug": "npm --prefix mobile run android:install-debug",
+    "brand:sync-icons": "node scripts/sync-brand-icons.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.2",

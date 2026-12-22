@@ -9,7 +9,8 @@ import type { CompositeNavigationProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAuth } from '../auth/AuthContext';
 import { ProfileHeaderButton } from '../components/ProfileHeaderButton';
-import { HomeScreen } from '../screens/HomeScreen';
+import { CATEGORY_TABS } from './tab-config';
+import { PracticeCategoryScreen } from '../screens/PracticeCategoryScreen';
 import { HistoryScreen } from '../screens/HistoryScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
@@ -20,38 +21,87 @@ import type { MainTabParamList, RootStackParamList } from './types';
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
-type HomeNav = CompositeNavigationProp<
-  BottomTabNavigationProp<MainTabParamList, 'Home'>,
+type TabNav = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList>,
   NativeStackNavigationProp<RootStackParamList>
 >;
 
-function openProfile(navigation: HomeNav) {
+function openProfile(navigation: TabNav) {
   navigation.getParent()?.navigate('Profile');
 }
 
-function MainTabs() {
+function TabBarIcon({ symbol, color }: { symbol: string; color: string }) {
   return (
-    <Tab.Navigator
-      screenOptions={{
-        headerStyle: { backgroundColor: '#1a1028' },
-        headerTintColor: '#f5e6c8',
-        headerTitleStyle: { fontWeight: '700', fontSize: 18 },
-        tabBarStyle: { backgroundColor: '#1a1028' },
-        tabBarActiveTintColor: '#e8c547',
-        tabBarInactiveTintColor: '#8f7dad',
-      }}
-    >
+    <Text style={{ color, fontSize: 20, lineHeight: 22 }} accessibilityElementsHidden>
+      {symbol}
+    </Text>
+  );
+}
+
+function MainTabs() {
+  const tabScreenOptions = {
+    headerStyle: { backgroundColor: '#1a1028' },
+    headerTintColor: '#f5e6c8',
+    headerTitleStyle: { fontWeight: '700' as const, fontSize: 18 },
+    tabBarStyle: { backgroundColor: '#1a1028', borderTopColor: 'rgba(212, 165, 116, 0.15)' },
+    tabBarActiveTintColor: '#e8c547',
+    tabBarInactiveTintColor: '#8f7dad',
+  };
+
+  return (
+    <Tab.Navigator screenOptions={tabScreenOptions}>
       <Tab.Screen
-        name="Home"
-        component={HomeScreen}
+        name="Tarot"
         options={({ navigation }) => ({
-          title: 'Аркана',
+          title: CATEGORY_TABS[0].title,
+          tabBarLabel: CATEGORY_TABS[0].title,
+          tabBarIcon: ({ color }) => <TabBarIcon symbol={CATEGORY_TABS[0].symbol} color={color} />,
           headerRight: () => (
-            <ProfileHeaderButton onPress={() => openProfile(navigation as HomeNav)} />
+            <ProfileHeaderButton onPress={() => openProfile(navigation as TabNav)} />
           ),
         })}
-      />
-      <Tab.Screen name="History" component={HistoryScreen} options={{ title: 'История' }} />
+      >
+        {() => <PracticeCategoryScreen category="tarot" />}
+      </Tab.Screen>
+      <Tab.Screen
+        name="Numerology"
+        options={({ navigation }) => ({
+          title: CATEGORY_TABS[1].title,
+          tabBarLabel: CATEGORY_TABS[1].title,
+          tabBarIcon: ({ color }) => <TabBarIcon symbol={CATEGORY_TABS[1].symbol} color={color} />,
+          headerRight: () => (
+            <ProfileHeaderButton onPress={() => openProfile(navigation as TabNav)} />
+          ),
+        })}
+      >
+        {() => <PracticeCategoryScreen category="numerology" />}
+      </Tab.Screen>
+      <Tab.Screen
+        name="Astrology"
+        options={({ navigation }) => ({
+          title: CATEGORY_TABS[2].title,
+          tabBarLabel: CATEGORY_TABS[2].title,
+          tabBarIcon: ({ color }) => <TabBarIcon symbol={CATEGORY_TABS[2].symbol} color={color} />,
+          headerRight: () => (
+            <ProfileHeaderButton onPress={() => openProfile(navigation as TabNav)} />
+          ),
+        })}
+      >
+        {() => <PracticeCategoryScreen category="astrology" />}
+      </Tab.Screen>
+      <Tab.Screen
+        name="Runes"
+        options={({ navigation }) => ({
+          title: CATEGORY_TABS[3].title,
+          tabBarLabel: CATEGORY_TABS[3].title,
+          tabBarIcon: ({ color }) => <TabBarIcon symbol={CATEGORY_TABS[3].symbol} color={color} />,
+          headerRight: () => (
+            <ProfileHeaderButton onPress={() => openProfile(navigation as TabNav)} />
+          ),
+        })}
+      >
+        {() => <PracticeCategoryScreen category="runes" />}
+      </Tab.Screen>
     </Tab.Navigator>
   );
 }
@@ -86,6 +136,7 @@ export function RootNavigator() {
       <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: '#1a1028' }, headerTintColor: '#f5e6c8' }}>
         <Stack.Screen name="MainTabs" component={MainTabs} options={{ headerShown: false }} />
         <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: 'Профиль' }} />
+        <Stack.Screen name="History" component={HistoryScreen} options={{ title: 'История' }} />
         <Stack.Screen
           name="Practice"
           component={PracticeScreen}

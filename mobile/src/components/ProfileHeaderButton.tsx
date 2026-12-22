@@ -29,7 +29,7 @@ export function ProfileHeaderButton({ onPress }: Props) {
       onPress={onPress}
       style={({ pressed }) => [styles.root, isGuest ? styles.guest : styles.signedIn, pressed && styles.pressed]}
       accessibilityRole="button"
-      accessibilityLabel={isGuest ? 'Открыть профиль' : `Профиль: ${user.username}`}
+      accessibilityLabel={isGuest ? 'Войти' : `Профиль: ${user.username}`}
     >
       {!isGuest && user.avatarUrl ? (
         <Image source={{ uri: user.avatarUrl }} style={styles.avatar} />

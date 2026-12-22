@@ -1,4 +1,8 @@
 import { resolveReadingIdFromLandingSlug } from "@/lib/landing-reading-map";
+import {
+  getReadingAccessUi,
+  isComplimentaryReadingId,
+} from "@/lib/readings/reading-access-catalog";
 
 export type ReadingAccessTier = "basic" | "advanced" | "standard";
 
@@ -9,12 +13,8 @@ export type UserAccessSnapshot = {
   availablePractice: number;
 } | null;
 
-/** Базовые расклады лендинга (категория core) — без лимита и без входа. */
-export const BASIC_TAROT_READING_IDS = new Set([
-  "tarot-three",
-  "tarot-yes-no",
-  "tarot-celtic",
-]);
+/** Базовые расклады без списания кредитов (см. reading-access-catalog). */
+export const BASIC_TAROT_READING_IDS = new Set(["tarot-three", "tarot-yes-no"]);
 
 /** Продвинутые таро-сценарии — только Plus / Pro. */
 export const ADVANCED_TAROT_READING_IDS = new Set(["tarot-relationship", "tarot-daily"]);
@@ -60,7 +60,7 @@ export function hasUnlimitedAiReadings(user: UserAccessSnapshot): boolean {
 }
 
 export function isComplimentaryPractice(practiceId: string): boolean {
-  return getReadingAccessTier(practiceId) === "basic";
+  return isComplimentaryReadingId(practiceId);
 }
 
 export type ReadingStartGate =
@@ -70,36 +70,16 @@ export type ReadingStartGate =
 export function evaluateReadingStart(
   user: UserAccessSnapshot,
   readingId: string,
+  lastRunAt: Date | null = null,
 ): ReadingStartGate {
-  const tier = getReadingAccessTier(readingId);
+  const ui = getReadingAccessUi(readingId, user, lastRunAt);
 
-  if (tier === "basic") {
-    return { allowed: true, needsAuth: false };
-  }
-
-  if (tier === "advanced") {
-    if (!user) {
+  if (!ui.canStart) {
+    if (ui.badge === "Доступно с премиумом") {
       return { allowed: false, reason: "subscription" };
     }
-
-    if (!hasPremiumSubscription(user)) {
-      return { allowed: false, reason: "subscription" };
-    }
-
-    return { allowed: true, needsAuth: true };
-  }
-
-  if (!user) {
-    return { allowed: false, reason: "auth" };
-  }
-
-  if (hasUnlimitedAiReadings(user)) {
-    return { allowed: true, needsAuth: true };
-  }
-
-  if (user.availablePractice <= 0) {
     return { allowed: false, reason: "credit" };
   }
 
-  return { allowed: true, needsAuth: true };
+  return { allowed: true, needsAuth: Boolean(user) };
 }
