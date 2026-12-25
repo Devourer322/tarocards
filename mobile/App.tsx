@@ -31,17 +31,29 @@ function HealthBanner() {
 
 function App() {
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider style={styles.appRoot}>
       <StatusBar barStyle="light-content" backgroundColor="#120a1c" />
       <AuthProvider>
-        <HealthBanner />
-        <RootNavigator />
+        <View style={styles.appRoot}>
+          <HealthBanner />
+          <View style={styles.main}>
+            <RootNavigator />
+          </View>
+        </View>
       </AuthProvider>
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
+  appRoot: {
+    flex: 1,
+    backgroundColor: '#120a1c',
+  },
+  main: {
+    flex: 1,
+    minHeight: 0,
+  },
   banner: {
     backgroundColor: '#2a1a40',
     paddingHorizontal: 12,

@@ -33,13 +33,13 @@ export function SiteFooter() {
             >
               <Image
                 src={ASSETS.brand.logo}
-                alt=""
+                alt={messages.header.brandName}
                 width={36}
                 height={36}
                 className="h-9 w-9 rounded-lg"
               />
               <span className="text-gold-gradient font-accent text-2xl font-bold">
-                Arcana
+                {messages.header.brandName}
               </span>
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-foreground/75">

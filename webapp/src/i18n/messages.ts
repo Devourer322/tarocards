@@ -16,6 +16,7 @@ import { getCatalogUiCopy } from "@/i18n/catalog";
 
 export type Messages = {
   header: {
+    brandName: string;
     signIn: string;
     getStarted: string;
     languageLabel: string;
@@ -139,6 +140,7 @@ export type Messages = {
 
 const en: Messages = {
   header: {
+    brandName: "Arkana",
     signIn: "Sign In",
     getStarted: "Get Started",
     languageLabel: "Language",
@@ -264,6 +266,7 @@ const en: Messages = {
 
 const ru: Messages = {
   header: {
+    brandName: "Аркана",
     signIn: "Войти",
     getStarted: "Начать",
     languageLabel: "Язык",

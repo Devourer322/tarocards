@@ -53,14 +53,14 @@ export function SiteHeader() {
             >
               <Image
                 src={ASSETS.brand.logo}
-                alt=""
+                alt={messages.header.brandName}
                 width={32}
                 height={32}
                 className="h-8 w-8 flex-shrink-0 rounded-lg"
                 priority
               />
               <span className="text-gold-gradient logo-text:inline hidden truncate font-accent text-lg font-bold sm:text-xl">
-                Arcana
+                {messages.header.brandName}
               </span>
             </Link>
 

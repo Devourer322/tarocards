@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { SubscriptionPlan, User } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
+import { isValidBirthDateInput, parseBirthDateInput } from "@/lib/numerology/destiny-number";
 import type { SubscriptionPlan as PublicSubscriptionPlan } from "@/lib/readings/access-tier";
 
 export type PublicUser = {
@@ -13,6 +14,8 @@ export type PublicUser = {
   availablePractice: number;
   subscriptionPlan: PublicSubscriptionPlan;
   birthDate: string | null;
+  birthTimeApprox: string | null;
+  onboardingCompletedAt: string | null;
   createdAt: string;
   isGuest: boolean;
 };
@@ -55,9 +58,105 @@ export function mapUserToPublic(user: User): PublicUser {
       "subscriptionPlan" in user ? user.subscriptionPlan : undefined,
     ),
     birthDate: user.birthDate?.toISOString() ?? null,
+    birthTimeApprox: user.birthTimeApprox ?? null,
+    onboardingCompletedAt: user.onboardingCompletedAt?.toISOString() ?? null,
     createdAt: user.createdAt.toISOString(),
     isGuest: isGuestUser(user),
   };
+}
+
+const BIRTH_TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export type UpdateUserProfileInput = {
+  username?: string;
+  birthDate?: string;
+  birthTimeApprox?: string;
+  completeOnboarding?: boolean;
+};
+
+export class UserProfileValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "UserProfileValidationError";
+  }
+}
+
+export async function updateUserProfile(
+  userId: string,
+  input: UpdateUserProfileInput,
+): Promise<User> {
+  const existing = await getUserById(userId);
+
+  if (!existing) {
+    throw new UserProfileValidationError("User not found");
+  }
+
+  const data: {
+    username?: string;
+    birthDate?: Date;
+    birthTimeApprox?: string;
+    onboardingCompletedAt?: Date;
+  } = {};
+
+  if (input.username !== undefined) {
+    const trimmed = input.username.trim().replace(/\s+/g, " ");
+
+    if (trimmed.length < 2) {
+      throw new UserProfileValidationError("Имя слишком короткое");
+    }
+
+    data.username = await generateUniqueUsername(trimmed);
+  }
+
+  if (input.birthDate !== undefined) {
+    if (!isValidBirthDateInput(input.birthDate)) {
+      throw new UserProfileValidationError("Некорректная дата рождения");
+    }
+
+    const parsed = parseBirthDateInput(input.birthDate);
+    if (!parsed) {
+      throw new UserProfileValidationError("Некорректная дата рождения");
+    }
+
+    data.birthDate = parsed;
+  }
+
+  if (input.birthTimeApprox !== undefined) {
+    if (!BIRTH_TIME_PATTERN.test(input.birthTimeApprox)) {
+      throw new UserProfileValidationError("Некорректное время");
+    }
+
+    data.birthTimeApprox = input.birthTimeApprox;
+  }
+
+  if (input.completeOnboarding) {
+    const birthDate = data.birthDate ?? existing.birthDate;
+    const username = data.username ?? existing.username;
+
+    if (!birthDate) {
+      throw new UserProfileValidationError("Укажите дату рождения");
+    }
+
+    if (!username.trim() || username.trim().length < 2) {
+      throw new UserProfileValidationError("Укажите имя");
+    }
+
+    data.onboardingCompletedAt = new Date();
+  }
+
+  if (
+    data.username === undefined &&
+    data.birthDate === undefined &&
+    data.birthTimeApprox === undefined &&
+    data.onboardingCompletedAt === undefined
+  ) {
+    throw new UserProfileValidationError("Нет данных для обновления");
+  }
+
+  return prisma.user.update({
+    where: { id: userId },
+    data,
+  });
 }
 
 function normalizeUsername(name: string): string {

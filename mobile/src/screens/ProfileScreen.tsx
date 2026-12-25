@@ -63,6 +63,11 @@ export function ProfileScreen() {
         </View>
       ) : null}
 
+      <Pressable style={styles.linkRow} onPress={() => navigation.navigate('Premium')}>
+        <Text style={styles.linkRowTitle}>Подписка Plus / Pro</Text>
+        <Text style={styles.linkChevron}>›</Text>
+      </Pressable>
+
       <Pressable style={styles.linkRow} onPress={() => navigation.navigate('History')}>
         <Text style={styles.linkRowTitle}>История раскладов</Text>
         <Text style={styles.linkChevron}>›</Text>

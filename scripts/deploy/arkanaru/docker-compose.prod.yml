@@ -1,0 +1,17 @@
+# Production Postgres on VPS — только localhost.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: arcana-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: arcana
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-arcana}
+      POSTGRES_DB: arcana
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - arcana_pg_data:/var/lib/postgresql/data
+
+volumes:
+  arcana_pg_data:

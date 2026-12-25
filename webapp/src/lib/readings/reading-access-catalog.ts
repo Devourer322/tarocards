@@ -60,12 +60,30 @@ function isWithinRollingWeek(last: Date, now: Date): boolean {
   return now.getTime() - last.getTime() < WEEK_MS;
 }
 
+export const ONBOARDING_CEREMONY_READING_ID = "tarot-daily" as const;
+
+/** Первая карта дня в обязательном онбординге — без Plus/Pro. */
+export function isOnboardingCeremonyReadingAccess(
+  readingId: string,
+  user: UserAccessSnapshot,
+): boolean {
+  if (!user || readingId !== ONBOARDING_CEREMONY_READING_ID) {
+    return false;
+  }
+
+  return user.onboardingCompletedAt == null;
+}
+
 export function getReadingAccessUi(
   readingId: string,
   user: UserAccessSnapshot,
   lastRunAt: Date | null,
 ): ReadingAccessUi {
   if (hasPremiumSubscription(user)) {
+    return { badge: null, canStart: true, blockMessage: null, requiresPremium: false };
+  }
+
+  if (isOnboardingCeremonyReadingAccess(readingId, user)) {
     return { badge: null, canStart: true, blockMessage: null, requiresPremium: false };
   }
 

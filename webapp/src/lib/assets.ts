@@ -23,7 +23,7 @@ export const ASSETS = {
     scenarioThumb: (name: string, ext: "webp" | "jpg" = "webp") =>
       asset(`/assets/tarot/scenarios/${name}.${ext}`),
   },
-  /** Китайский зодиак — иллюстрации карточек (Arcana style). */
+  /** Китайский зодиак — иллюстрации карточек (Arkana style). */
   horoscope: {
     chineseZodiac: (id: string) =>
       asset(`/assets/horoscope/chinese-zodiac/${id}.jpg`),

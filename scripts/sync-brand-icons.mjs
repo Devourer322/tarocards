@@ -1,8 +1,8 @@
 /**
  * Раскладывает icon-source.jpg → web logo, Next icons, Android mipmaps.
- * Источник: webapp/public/assets/brand/icon-source.jpg (1024×1024, знак Arcana).
+ * Источник: icon-source-raw.png | icon-source-raw.jpg | icon-source.jpg (знак Arkana).
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,14 @@ import sharp from 'sharp';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE = path.join(ROOT, 'webapp/public/assets/brand/icon-source.jpg');
+const SOURCE_RAW = path.join(ROOT, 'webapp/public/assets/brand/icon-source-raw.jpg');
+const SOURCE_RAW_PNG = path.join(ROOT, 'webapp/public/assets/brand/icon-source-raw.png');
+const SOURCE_MUSE_PNG = path.join(
+  ROOT,
+  'webapp/public/assets/brand/Иконка ARKANA_ мраморная муза в золоте.png',
+);
+/** Квадратная плитка лаунчера (без letterbox по бокам). */
+const ICON_APP = path.join(ROOT, 'webapp/public/assets/brand/icon-app.png');
 const BRAND_BG = { r: 10, g: 1, b: 24, alpha: 1 }; // #0a0118
 
 const ANDROID_DENSITIES = {
@@ -54,7 +62,7 @@ async function writePng(pipeline, dest) {
   await pipeline.png({ compressionLevel: 9 }).toFile(dest);
 }
 
-const APP_TITLE = 'АРКАНА';
+const APP_TITLE = 'ARKANA';
 
 /**
  * @param {import('sharp').Sharp} mark — знак без фона
@@ -116,30 +124,122 @@ async function composeBrandTile(mark, sizePx, { withTitle = false } = {}) {
   return canvas.composite(layers);
 }
 
-async function main() {
+/**
+ * Вырезает центральную квадратную иконку из мокапа (тёмные поля по бокам ≠ #000).
+ * Порог яркости колонки/строки подобран под icon-source-raw.jpg (~39 vs ~330 в центре).
+ */
+async function extractSquareAppIcon(inputBuffer) {
+  const COLUMN_MEAN_THRESHOLD = 42;
+  const { data, info } = await sharp(inputBuffer).raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+
+  const colMean = (x) => {
+    let sum = 0;
+    for (let y = 0; y < height; y++) {
+      const i = (y * width + x) * 3;
+      sum += data[i] + data[i + 1] + data[i + 2];
+    }
+    return sum / height;
+  };
+  const rowMean = (y) => {
+    let sum = 0;
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 3;
+      sum += data[i] + data[i + 1] + data[i + 2];
+    }
+    return sum / width;
+  };
+
+  let minX = width;
+  let maxX = 0;
+  for (let x = 0; x < width; x++) {
+    if (colMean(x) > COLUMN_MEAN_THRESHOLD) {
+      minX = Math.min(minX, x);
+      maxX = Math.max(maxX, x);
+    }
+  }
+  let minY = height;
+  let maxY = 0;
+  for (let y = 0; y < height; y++) {
+    if (rowMean(y) > COLUMN_MEAN_THRESHOLD) {
+      minY = Math.min(minY, y);
+      maxY = Math.max(maxY, y);
+    }
+  }
+
+  const cw = maxX - minX + 1;
+  const ch = maxY - minY + 1;
+  const side = Math.max(cw, ch);
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  let left = Math.round(cx - side / 2);
+  let top = Math.round(cy - side / 2);
+  left = Math.max(0, Math.min(left, width - side));
+  top = Math.max(0, Math.min(top, height - side));
+
+  return sharp(inputBuffer).extract({ left, top, width: side, height: side });
+}
+
+/**
+ * @returns {{ mark: import('sharp').Sharp, mode: 'full' | 'emblem' }}
+ */
+function resolveRawIconPath() {
+  if (existsSync(SOURCE_RAW_PNG)) return SOURCE_RAW_PNG;
+  if (existsSync(SOURCE_RAW)) return SOURCE_RAW;
+  if (existsSync(SOURCE_MUSE_PNG)) return SOURCE_MUSE_PNG;
+  return null;
+}
+
+async function prepareMark() {
+  const rawPath = resolveRawIconPath();
+  if (rawPath) {
+    const square = await extractSquareAppIcon(readFileSync(rawPath));
+    const appPng = await square.clone().png().toBuffer();
+    await writePng(sharp(appPng), ICON_APP);
+    const jpeg = await square.clone().jpeg({ quality: 92 }).toBuffer();
+    await writeFile(SOURCE, jpeg);
+    return { mark: sharp(appPng), mode: 'full' };
+  }
+
+  if (existsSync(ICON_APP)) {
+    const buf = readFileSync(ICON_APP);
+    return { mark: sharp(buf), mode: 'full' };
+  }
+
   const sourceBuffer = readFileSync(SOURCE);
-  const mark = await knockOutLightBackground(sourceBuffer);
+  const meta = await sharp(sourceBuffer).metadata();
+  const aspect = (meta.width ?? 1) / (meta.height ?? 1);
+  const mode = aspect >= 0.82 && aspect <= 1.22 ? 'full' : 'emblem';
+  if (mode === 'full') {
+    return { mark: sharp(sourceBuffer), mode };
+  }
+  return { mark: await knockOutLightBackground(sourceBuffer), mode };
+}
+
+function scaleFullIcon(mark, sizePx) {
+  return mark.clone().resize(sizePx, sizePx, { fit: 'cover', position: 'centre' });
+}
+
+async function renderTile(mark, mode, sizePx, { withTitle = false } = {}) {
+  if (mode === 'full') {
+    return scaleFullIcon(mark, sizePx);
+  }
+  return composeBrandTile(mark, sizePx, { withTitle });
+}
+
+async function main() {
+  const { mark, mode } = await prepareMark();
+  const useTitle = mode === 'emblem';
 
   const logoOut = path.join(ROOT, 'webapp/public/assets/brand/logo.png');
-  await writePng(await composeBrandTile(mark, 512, { withTitle: true }), logoOut);
+  await writePng(await renderTile(mark, mode, 512, { withTitle: useTitle }), logoOut);
 
   const appDir = path.join(ROOT, 'webapp/src/app');
-  await writePng(await composeBrandTile(mark, 32, { withTitle: false }), path.join(appDir, 'icon.png'));
-  await writePng(
-    await composeBrandTile(mark, 180, { withTitle: true }),
-    path.join(appDir, 'apple-icon.png'),
-  );
+  await writePng(await renderTile(mark, mode, 32, { withTitle: false }), path.join(appDir, 'icon.png'));
+  await writePng(await renderTile(mark, mode, 180, { withTitle: useTitle }), path.join(appDir, 'apple-icon.png'));
 
-  const favicon32 = await (
-    await composeBrandTile(mark, 32, { withTitle: false })
-  )
-    .png()
-    .toBuffer();
-  const favicon16 = await (
-    await composeBrandTile(mark, 16, { withTitle: false })
-  )
-    .png()
-    .toBuffer();
+  const favicon32 = await (await renderTile(mark, mode, 32, { withTitle: false })).png().toBuffer();
+  const favicon16 = await (await renderTile(mark, mode, 16, { withTitle: false })).png().toBuffer();
 
   let faviconIco;
   try {
@@ -154,12 +254,12 @@ async function main() {
     ROOT,
     'docs/tasks/new_style/current/assets/brand/logo.png',
   );
-  await writePng(await composeBrandTile(mark, 512, { withTitle: true }), legacyStyle);
+  await writePng(await renderTile(mark, mode, 512, { withTitle: useTitle }), legacyStyle);
 
   const androidRes = path.join(ROOT, 'mobile/android/app/src/main/res');
   for (const [folder, size] of Object.entries(ANDROID_DENSITIES)) {
     const outDir = path.join(androidRes, folder);
-    const tile = await composeBrandTile(mark, size, { withTitle: true });
+    const tile = await renderTile(mark, mode, size, { withTitle: useTitle });
     await writePng(tile, path.join(outDir, 'ic_launcher.png'));
     await writePng(tile, path.join(outDir, 'ic_launcher_round.png'));
   }
@@ -180,13 +280,12 @@ async function main() {
     ['Icon-App-1024x1024@1x.png', 1024],
   ];
   for (const [name, px] of iosSizes) {
-    await writePng(
-      await composeBrandTile(mark, px, { withTitle: px >= 58 }),
-      path.join(iosSet, name),
-    );
+    const title = useTitle && px >= 58;
+    await writePng(await renderTile(mark, mode, px, { withTitle: title }), path.join(iosSet, name));
   }
 
-  console.log('Brand icons synced from', SOURCE);
+  const rawUsed = resolveRawIconPath();
+  console.log(`Brand icons synced (${mode}) from`, rawUsed ?? SOURCE);
 }
 
 main().catch((err) => {

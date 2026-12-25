@@ -1,5 +1,17 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import {
+  GoogleSignin,
+  isCancelledResponse,
+  isSuccessResponse,
+} from '@react-native-google-signin/google-signin';
 import { GOOGLE_WEB_CLIENT_ID } from '../config/env';
 import { getMe, loginAsGuest, loginWithGoogleIdToken, logoutMobile } from '../api/client';
 import type { PublicUser } from '../api/types';
@@ -13,6 +25,7 @@ type AuthState = {
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
   refreshUser: () => Promise<void>;
+  applyUser: (user: PublicUser) => void;
 };
 
 const AuthContext = createContext<AuthState | undefined>(undefined);
@@ -36,6 +49,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
+  const userRef = useRef<PublicUser | null>(null);
+
+  useEffect(() => {
+    userRef.current = user;
+  }, [user]);
+
+  const applyUser = useCallback((next: PublicUser) => {
+    setUser(next);
+    setBootError(null);
+  }, []);
 
   useEffect(() => {
     GoogleSignin.configure({
@@ -46,7 +69,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const refreshUser = useCallback(async () => {
     setBootError(null);
-    setLoading(true);
+    const showBootScreen = userRef.current === null;
+
+    if (showBootScreen) {
+      setLoading(true);
+    }
 
     try {
       const me = await ensureSessionUser();
@@ -55,7 +82,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(null);
       setBootError(e instanceof Error ? e.message : 'Не удалось войти');
     } finally {
-      setLoading(false);
+      if (showBootScreen) {
+        setLoading(false);
+      }
     }
   }, []);
 
@@ -64,12 +93,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [refreshUser]);
 
   const signInWithGoogle = useCallback(async () => {
+    if (!GOOGLE_WEB_CLIENT_ID) {
+      throw new Error(
+        'GOOGLE_WEB_CLIENT_ID не задан в сборке. Нужен Web client ID (не Android) в mobile/.env',
+      );
+    }
+
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
     const result = await GoogleSignin.signIn();
-    const idToken = result.data?.idToken;
+
+    if (isCancelledResponse(result)) {
+      throw new Error('Вход через Google отменён');
+    }
+
+    if (!isSuccessResponse(result)) {
+      throw new Error('Не удалось войти через Google');
+    }
+
+    let idToken = result.data.idToken;
+    if (!idToken) {
+      try {
+        const tokens = await GoogleSignin.getTokens();
+        idToken = tokens.idToken;
+      } catch {
+        // ниже — понятная ошибка
+      }
+    }
 
     if (!idToken) {
-      throw new Error('Google idToken отсутствует');
+      throw new Error(
+        'Google не выдал idToken. В mobile/.env укажите Web client ID (…btjo…), Android client (…guhf…) только в AUTH_GOOGLE_ANDROID_CLIENT_ID на сервере.',
+      );
     }
 
     const auth = await loginWithGoogleIdToken(idToken);
@@ -101,8 +155,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signInWithGoogle,
       signOut,
       refreshUser,
+      applyUser,
     }),
-    [user, loading, bootError, isGuest, signInWithGoogle, signOut, refreshUser],
+    [user, loading, bootError, isGuest, signInWithGoogle, signOut, refreshUser, applyUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

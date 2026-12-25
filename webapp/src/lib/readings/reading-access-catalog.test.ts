@@ -9,10 +9,28 @@ test("premium user — без бейджей и с canStart", () => {
 });
 
 test("free — tarot-daily только премиум", () => {
-  const ui = getReadingAccessUi("tarot-daily", { subscriptionPlan: "FREE", availablePractice: 2 }, null);
+  const ui = getReadingAccessUi(
+    "tarot-daily",
+    {
+      subscriptionPlan: "FREE",
+      availablePractice: 2,
+      onboardingCompletedAt: "2026-01-01T00:00:00.000Z",
+    },
+    null,
+  );
   assert.equal(ui.badge, "Доступно с премиумом");
   assert.equal(ui.canStart, false);
   assert.equal(ui.requiresPremium, true);
+});
+
+test("free — tarot-daily в онбординге без подписки", () => {
+  const ui = getReadingAccessUi(
+    "tarot-daily",
+    { subscriptionPlan: "FREE", availablePractice: 0, onboardingCompletedAt: null },
+    null,
+  );
+  assert.equal(ui.canStart, true);
+  assert.equal(ui.requiresPremium, false);
 });
 
 test("free daily — повтор в тот же UTC-день блокируется", () => {

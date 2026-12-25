@@ -8,8 +8,17 @@ export type PublicUser = {
   availablePractice: number;
   subscriptionPlan: 'FREE' | 'PLUS' | 'PRO';
   birthDate: string | null;
+  birthTimeApprox: string | null;
+  onboardingCompletedAt: string | null;
   createdAt: string;
   isGuest: boolean;
+};
+
+export type UpdateProfileInput = {
+  username?: string;
+  birthDate?: string;
+  birthTimeApprox?: string;
+  completeOnboarding?: boolean;
 };
 
 export type MobileAuthResponse = {

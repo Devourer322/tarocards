@@ -9,6 +9,8 @@ export type PublicUser = {
   availablePractice: number;
   subscriptionPlan: "FREE" | "PLUS" | "PRO";
   birthDate: string | null;
+  birthTimeApprox: string | null;
+  onboardingCompletedAt: string | null;
   createdAt: string;
   isGuest: boolean;
 };

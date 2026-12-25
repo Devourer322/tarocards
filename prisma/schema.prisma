@@ -28,6 +28,11 @@ enum SubscriptionPlan {
   PRO  @map("pro")
 }
 
+enum MobileStorePlatform {
+  GOOGLE @map("google")
+  APPLE  @map("apple")
+}
+
 model User {
   id                String     @id @default(cuid())
   username          String     @unique
@@ -38,11 +43,31 @@ model User {
   availablePractice Int               @default(2) @map("available_practice")
   subscriptionPlan  SubscriptionPlan  @default(FREE) @map("subscription_plan")
   createdAt         DateTime          @default(now()) @map("created_at")
-  birthDate         DateTime?  @map("birth_date")
-  practices         Practice[]
+  birthDate             DateTime?  @map("birth_date")
+  birthTimeApprox       String?    @map("birth_time_approx")
+  onboardingCompletedAt DateTime?  @map("onboarding_completed_at")
+  practices             Practice[]
   mobileRefreshTokens MobileRefreshToken[]
+  mobileStorePurchases  MobileStorePurchase[]
 
   @@map("users")
+}
+
+model MobileStorePurchase {
+  id             String              @id @default(cuid())
+  userId         String              @map("user_id")
+  platform       MobileStorePlatform
+  productId      String              @map("product_id")
+  transactionId  String              @map("transaction_id")
+  purchaseToken  String?             @map("purchase_token")
+  planGranted    SubscriptionPlan    @map("plan_granted")
+  verifiedAt     DateTime            @default(now()) @map("verified_at")
+  expiresAt      DateTime?           @map("expires_at")
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([platform, transactionId])
+  @@index([userId])
+  @@map("mobile_store_purchases")
 }
 
 model MobileRefreshToken {

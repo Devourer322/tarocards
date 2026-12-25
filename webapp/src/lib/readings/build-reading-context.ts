@@ -1,7 +1,7 @@
 import { isImplementedReadingId } from "@/lib/practices/implemented-readings";
 import { performQuestionRuneReading } from "@/lib/runes/question-rune";
 import { drawThreeRunes, THREE_RUNE_POSITIONS } from "@/lib/runes/three-runes";
-import { drawDailyCard, drawUniqueCards } from "@/lib/tarot/cards";
+import { drawDailyCard, drawUniqueCards, getTarotCardById } from "@/lib/tarot/cards";
 import { performCelticCrossReading } from "@/lib/tarot/celtic-cross";
 import { performRelationshipReading, type RelationshipFocus } from "@/lib/tarot/relationship";
 import { performYesNoReading } from "@/lib/tarot/yes-no";
@@ -30,7 +30,11 @@ export function buildReadingContext(
 
   switch (readingId) {
     case "tarot-daily": {
-      const card = drawDailyCard();
+      const requestedId = readString(input.cardId);
+      const card = requestedId ? getTarotCardById(requestedId) : drawDailyCard();
+      if (!card) {
+        return null;
+      }
       return {
         context: { cardId: card.id },
         headline: card.name,

@@ -2,8 +2,8 @@ import type { LandingMessages } from "@/i18n/landing/types";
 
 export const landingEn: LandingMessages = {
   hero: {
-    badge: "Arcana, AI Horoscope & Astrology",
-    titlePrefix: "Arcana & ",
+    badge: "Arkana, AI Horoscope & Astrology",
+    titlePrefix: "Arkana & ",
     titleAccent: "AI Horoscope",
     subtitle:
       "Free AI tarot reading, personalized daily horoscope, birth chart insights, and zodiac compatibility in one mystical experience.",
@@ -11,7 +11,7 @@ export const landingEn: LandingMessages = {
     ctaHoroscope: "View My Horoscope",
   },
   readingsSection: {
-    badge: "Free personalized Arcana reading",
+    badge: "Free personalized Arkana reading",
     title: "Choose your reading",
     subtitle:
       "Core spreads are open without sign-in or limits. Advanced scenarios below unlock with Plus or Pro.",
@@ -131,7 +131,7 @@ export const landingEn: LandingMessages = {
     },
     {
       q: "What is free and what uses my allowance?",
-      a: "Hands-on tools like Draw Cards, Oracle Card, Birth Card, and Daily Intention are free to use. New accounts receive 1 free Arcana reading in total, shared across all scenarios; they do not reset daily.",
+      a: "Hands-on tools like Draw Cards, Oracle Card, Birth Card, and Daily Intention are free to use. New accounts receive 1 free Arkana reading in total, shared across all scenarios; they do not reset daily.",
     },
     {
       q: "Do I need an account?",
@@ -163,8 +163,8 @@ export const landingEn: LandingMessages = {
   },
   footer: {
     tagline:
-      "Arcana for free tarot reading, AI horoscope, birth chart insights, natal chart guidance, and zodiac compatibility in one place.",
-    copyright: "© 2025 Arcana. For entertainment purposes only.",
+      "Arkana for free tarot reading, AI horoscope, birth chart insights, natal chart guidance, and zodiac compatibility in one place.",
+    copyright: "© 2025 Arkana. For entertainment purposes only.",
     legal: ["Privacy Policy", "Refund Policy", "Content Safety Policy", "Terms of Service", "Disclaimer"],
     githubLabel: "GitHub",
     xLabel: "X",
@@ -234,13 +234,13 @@ export const landingEn: LandingMessages = {
       eyebrow: "Sacred numbers",
       title: "Numerology",
       description:
-        "Numbers 1–9 and master numbers 11, 22, 33 as Arcana cards. Symbolic motifs on each card.",
+        "Numbers 1–9 and master numbers 11, 22, 33 as Arkana cards. Symbolic motifs on each card.",
       ariaTopic: "numerology",
     },
     astrology: {
       eyebrow: "Celestial map",
       title: "Astrology",
-      description: "Zodiac signs as Arcana cards with symbolic star patterns on the back.",
+      description: "Zodiac signs as Arkana cards with symbolic star patterns on the back.",
       ariaTopic: "astrology",
     },
     runes: {

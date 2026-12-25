@@ -18,7 +18,7 @@ export const plansEn: Record<PlanKey, PlanCopy> = {
     cta: { label: "Start Free", href: "/sign-up" },
     includesLabel: "Includes",
     features: [
-      "Arcana readings — Shared across all scenarios · 1 total per account",
+      "Arkana readings — Shared across all scenarios · 1 total per account",
       "Daily horoscope — Shared daily reading",
       "Basic birth chart — 1 total per account",
       "Chat with Luna & Seren — Luna and Seren share 2 AI chat messages total per account",

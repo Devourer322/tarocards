@@ -13,6 +13,7 @@ export async function GET(request: Request) {
     id: sessionUser.id,
     subscriptionPlan: sessionUser.subscriptionPlan,
     availablePractice: sessionUser.availablePractice,
+    onboardingCompletedAt: sessionUser.onboardingCompletedAt,
   });
 
   return NextResponse.json({ access });

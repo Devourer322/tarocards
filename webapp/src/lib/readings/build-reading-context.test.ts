@@ -22,3 +22,10 @@ test("buildReadingContext num-destiny требует birthDate", () => {
   assert.ok(ok);
   assert.equal(ok.context.birthDate, "1990-05-15");
 });
+
+test("buildReadingContext tarot-daily принимает cardId", () => {
+  const ok = buildReadingContext("tarot-daily", { cardId: "fool" });
+  assert.ok(ok);
+  assert.equal(ok.context.cardId, "fool");
+  assert.equal(ok.headline, "Дурак");
+});

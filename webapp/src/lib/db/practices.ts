@@ -9,6 +9,7 @@ import {
   hasUnlimitedAiReadings,
   isComplimentaryPractice,
 } from "@/lib/readings/access-tier";
+import { ONBOARDING_CEREMONY_READING_ID } from "@/lib/readings/reading-access-catalog";
 
 export type { PublicPractice } from "@/lib/practices/types";
 
@@ -59,14 +60,21 @@ export async function createPracticeForUser(params: {
   return prisma.$transaction(async (tx) => {
     const user = await tx.user.findUnique({
       where: { id: params.userId },
-      select: { availablePractice: true, subscriptionPlan: true },
+      select: {
+        availablePractice: true,
+        subscriptionPlan: true,
+        onboardingCompletedAt: true,
+      },
     });
 
     if (!user) {
       throw new PracticeLimitError();
     }
 
-    const complimentary = isComplimentaryPractice(params.practiceId);
+    const complimentary =
+      isComplimentaryPractice(params.practiceId) ||
+      (params.practiceId === ONBOARDING_CEREMONY_READING_ID &&
+        user.onboardingCompletedAt === null);
     const plan =
       user.subscriptionPlan === "PLUS" || user.subscriptionPlan === "PRO"
         ? user.subscriptionPlan

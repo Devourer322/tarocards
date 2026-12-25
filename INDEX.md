@@ -42,6 +42,7 @@ arcana/
 
 - Миграция legacy → webapp (завершены волны 0–5): `docs/tasks/webapp_frontend_migration_2026-12-08_1145/README.md`
 - Конкурентный ресёрч: `docs/tasks/competitor_research_2026-11-30_1540/README.md`
+- **RU-аудитория и OpenAI (план):** [`docs/tasks/ru_audience_openai_access_2026-12-23_2005/README.md`](./docs/tasks/ru_audience_openai_access_2026-12-23_2005/README.md) — AI только на сервере; edge в РФ для пользователей, не для клиентского OpenAI
 
 ## Frontend (canonical)
 
@@ -82,6 +83,13 @@ arcana/
 - **19 практик** на Home — см. [WAVE2_COMPLETE.md](./docs/tasks/react_native_mobile_app_2026-12-21_1500/WAVE2_COMPLETE.md)
 - **Визуалы практик (таро/руны/нум/астро)** — [`mobile_reading_visuals_parity_2026-12-22_1133`](./docs/tasks/mobile_reading_visuals_parity_2026-12-22_1133/README.md)
 - **Премиум / free бейджи и лимиты** — `GET /api/readings/access`, M7: [`mobile_premium_access_labels_2026-12-22_1546`](./docs/tasks/mobile_premium_access_labels_2026-12-22_1546/README.md)
+- **Обязательный онбординг** (дата/время, имя, профиль, карта дня) — [`mobile_onboarding_2026-12-23_1407`](./docs/tasks/mobile_onboarding_2026-12-23_1407/README.md), `PATCH /api/users/me`, `OnboardingScreen`
+- **Apple + Google sign-in (план)** — [`mobile_auth_apple_google_2026-12-23_1705`](./docs/tasks/mobile_auth_apple_google_2026-12-23_1705/README.md); Google mobile уже в коде, Apple — нет
+- **In-app подписки Plus/Pro** — [`mobile_iap_premium_2026-12-23_1850`](./docs/tasks/mobile_iap_premium_2026-12-23_1850/README.md), экран `Premium`, `react-native-iap`, `POST /api/mobile/billing/verify`
+
+## Infra
+
+- **VPS arkanaru** (`185.77.136.89`): `ssh arkanaru`; прод-домен **arkanataro.duckdns.org** — [`webapp_deploy_duckdns_2026-12-25_1249`](./docs/tasks/webapp_deploy_duckdns_2026-12-25_1249/README.md); SSH — [`ssh_arkanaru_2026-12-24_2032`](./docs/tasks/ssh_arkanaru_2026-12-24_2032/README.md); скрипты — `scripts/deploy/arkanaru/`
 
 ## GitHub / Pages
 

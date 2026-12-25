@@ -1,7 +1,9 @@
 import React from 'react';
-import { Linking, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { API_BASE_URL } from '../../config/env';
+import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ui } from '../../i18n/strings';
+import type { RootStackParamList } from '../../navigation/types';
 
 type Props = {
   visible: boolean;
@@ -10,12 +12,11 @@ type Props = {
 };
 
 export function PremiumUpsellModal({ visible, practiceTitle, onClose }: Props) {
-  const openPricing = () => {
-    const url = `${API_BASE_URL}/#pricing`;
-    void Linking.openURL(url).catch(() => {
-      // ignore
-    });
+  const navigation = useNavigation();
+
+  const openPremium = () => {
     onClose();
+    navigation.getParent<NativeStackNavigationProp<RootStackParamList>>()?.navigate('Premium');
   };
 
   return (
@@ -29,7 +30,7 @@ export function PremiumUpsellModal({ visible, practiceTitle, onClose }: Props) {
             <Text style={styles.bodyStrong}> «{practiceTitle}» </Text>
             {ui.premiumUpsellBodySuffix}
           </Text>
-          <Pressable style={styles.primaryBtn} onPress={openPricing}>
+          <Pressable style={styles.primaryBtn} onPress={openPremium}>
             <Text style={styles.primaryBtnText}>{ui.premiumUpsellSubscribe}</Text>
           </Pressable>
           <Pressable style={styles.secondaryBtn} onPress={onClose}>

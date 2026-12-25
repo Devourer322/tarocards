@@ -24,7 +24,8 @@
     "test:visual:update": "playwright test --update-snapshots",
     "test:smoke": "playwright test tests/e2e/migration-smoke.spec.ts",
     "test:mobile-auth": "npx tsx --test src/lib/auth/mobile-jwt.test.ts",
-    "test:reading-context": "npx tsx --test src/lib/readings/build-reading-context.test.ts"
+    "test:reading-context": "npx tsx --test src/lib/readings/build-reading-context.test.ts",
+    "test:billing-catalog": "npx tsx --test src/lib/billing/mobile-store-catalog.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.5",

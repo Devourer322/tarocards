@@ -21,7 +21,7 @@ npm run mobile:sync-assets
 
 1. Скопируйте `mobile/.env.example` → `mobile/.env`
 2. `API_BASE_URL=http://10.0.2.2:3000` — эмулятор Android → localhost хоста
-3. `GOOGLE_WEB_CLIENT_ID` — тот же **Web client ID**, что `AUTH_GOOGLE_ID` в `webapp/.env.local`
+3. `GOOGLE_WEB_CLIENT_ID` — тот же **Web client ID**, что `AUTH_GOOGLE_ID` в `webapp/.env.local` (не Android client id из формы SHA-1 — тот идёт в `AUTH_GOOGLE_ANDROID_CLIENT_ID` на сервере). После смены `.env` нужна пересборка APK (`assembleDebug`).
 4. В [Google Cloud Console](https://console.cloud.google.com/) добавьте Android OAuth client с package name **`com.arcana.app`** и SHA-1 debug-ключа
 
 ## Запуск

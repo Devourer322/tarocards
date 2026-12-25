@@ -1,0 +1,16 @@
+[Unit]
+Description=Arcana Next.js webapp
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/arcana/webapp
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/arcana/webapp/.env.local
+ExecStart=/usr/local/bin/npm run start -- -p 3000 -H 127.0.0.1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

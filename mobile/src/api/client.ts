@@ -4,6 +4,7 @@ import type {
   MobileAuthResponse,
   PracticeListItem,
   PublicUser,
+  UpdateProfileInput,
 } from './types';
 import { clearSession, loadSession, saveSession } from '../auth/tokenStorage';
 import { fetchWithTimeout } from './fetchWithTimeout';
@@ -158,6 +159,53 @@ export async function logoutMobile(): Promise<void> {
 
 export async function getMe(): Promise<PublicUser> {
   const data = await apiFetch<{ user: PublicUser }>('/api/users/me');
+  return data.user;
+}
+
+export type MobileStoreProductDefinition = {
+  productId: string;
+  plan: 'PLUS' | 'PRO';
+  period: 'monthly' | 'yearly';
+  titleRu: string;
+  subtitleRu: string;
+};
+
+export type MobileBillingCatalogResponse = {
+  products: MobileStoreProductDefinition[];
+  currentPlan: PublicUser['subscriptionPlan'];
+  devVerifyAvailable: boolean;
+};
+
+export async function fetchBillingCatalog(): Promise<MobileBillingCatalogResponse> {
+  return apiFetch<MobileBillingCatalogResponse>('/api/mobile/billing/catalog');
+}
+
+export type VerifyMobilePurchaseInput = {
+  platform: 'google' | 'apple';
+  productId: string;
+  transactionId: string;
+  purchaseToken?: string;
+};
+
+export async function verifyMobilePurchase(
+  input: VerifyMobilePurchaseInput,
+): Promise<{ user: PublicUser; plan: 'PLUS' | 'PRO'; verification: string }> {
+  const data = await apiFetch<{
+    user: PublicUser;
+    plan: 'PLUS' | 'PRO';
+    verification: string;
+  }>('/api/mobile/billing/verify', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+  return data;
+}
+
+export async function updateProfile(input: UpdateProfileInput): Promise<PublicUser> {
+  const data = await apiFetch<{ user: PublicUser }>('/api/users/me', {
+    method: 'PATCH',
+    body: JSON.stringify(input),
+  });
   return data.user;
 }
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const siteConfig = {
-  name: "Arcana",
-  title: "Arcana — Free AI Tarot, Horoscope & Astrology",
+  name: "Arkana",
+  title: "Arkana — Free AI Tarot, Horoscope & Astrology",
   description:
     "Free AI tarot reading, personalized horoscope, birth chart insights, numerology, and Elder Futhark runes in one experience.",
   locale: "en_US",

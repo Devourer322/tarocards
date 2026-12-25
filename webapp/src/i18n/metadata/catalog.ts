@@ -12,9 +12,9 @@ const catalogMeta: Record<CatalogRoute, Record<Locale, { title: string; descript
         "Числа жизненного пути и мастер-числа. Переворот карты Арканы открывает стилизованный звёздный узор.",
     },
     en: {
-      title: "Numerology — Arcana",
+      title: "Numerology — Arkana",
       description:
-        "Core life-path numbers and master numbers. Flip each Arcana card to reveal a stylized star pattern.",
+        "Core life-path numbers and master numbers. Flip each Arkana card to reveal a stylized star pattern.",
     },
   },
   astrology: {
@@ -24,9 +24,9 @@ const catalogMeta: Record<CatalogRoute, Record<Locale, { title: string; descript
         "Двенадцать знаков зодиака на картах Арканы. Стилизованный узор на обороте — не замена формальной карты неба.",
     },
     en: {
-      title: "Western Astrology — Arcana",
+      title: "Western Astrology — Arkana",
       description:
-        "Twelve zodiac signs with Arcana card art. Flip to see a stylized star motif—not a replacement for formal sky charts.",
+        "Twelve zodiac signs with Arkana card art. Flip to see a stylized star motif—not a replacement for formal sky charts.",
     },
   },
   runes: {
@@ -36,9 +36,9 @@ const catalogMeta: Record<CatalogRoute, Record<Locale, { title: string; descript
         "Старший Футарк на картах Арканы. Переворот открывает стилизованный звёздный узор и смысл символа.",
     },
     en: {
-      title: "Runes — Arcana",
+      title: "Runes — Arkana",
       description:
-        "Elder Futhark runes as Arcana cards. Flip each card to reveal a stylized star pattern.",
+        "Elder Futhark runes as Arkana cards. Flip each card to reveal a stylized star pattern.",
     },
   },
   horoscope: {
@@ -48,9 +48,9 @@ const catalogMeta: Record<CatalogRoute, Record<Locale, { title: string; descript
         "Каталог китайского зодиака (生肖) на картах Арканы с художественными звёздными узорами.",
     },
     en: {
-      title: "Horoscope & Chinese Zodiac — Arcana",
+      title: "Horoscope & Chinese Zodiac — Arkana",
       description:
-        "Chinese zodiac catalog (生肖) as Arcana cards with artistic star patterns.",
+        "Chinese zodiac catalog (生肖) as Arkana cards with artistic star patterns.",
     },
   },
 };

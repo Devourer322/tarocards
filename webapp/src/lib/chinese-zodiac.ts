@@ -12,7 +12,7 @@ export type ChineseZodiacSign = {
   trait: string;
   /**
    * Узлы стилизованного «звёздного силуэта» животного для flip-анимации.
-   * Это не каталог IAU и не 二十八宿 — художественная схема Arcana.
+   * Это не каталог IAU и не 二十八宿 — художественная схема Arkana.
    */
   stars: ConstellationStar[];
   edges: [number, number][];

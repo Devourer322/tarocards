@@ -164,7 +164,7 @@ export const pricingCompareTable: PricingCompareRow[] = [
   {
     kind: "feature",
     label: "AI tarot readings",
-    free: "Shared across all Arcana scenarios · 1 total per account",
+    free: "Shared across all Arkana scenarios · 1 total per account",
     plus: "Unlimited",
     pro: "Unlimited",
   },
@@ -391,7 +391,7 @@ export const faqItems = [
   },
   {
     q: "What is free and what uses my allowance?",
-    a: "Hands-on tools like Draw Cards, Oracle Card, Birth Card, and Daily Intention are free to use. New accounts receive 1 free Arcana reading in total, shared across all scenarios; they do not reset daily.",
+    a: "Hands-on tools like Draw Cards, Oracle Card, Birth Card, and Daily Intention are free to use. New accounts receive 1 free Arkana reading in total, shared across all scenarios; they do not reset daily.",
   },
   {
     q: "Do I need an account?",
@@ -407,7 +407,7 @@ export const faqItems = [
   },
   {
     q: "Do the free account allowances reset?",
-    a: "No. A free account receives 1 Arcana reading, 1 basic birth chart, and 2 AI chat messages in total. Luna and Seren share the same 2-message chat allowance. Browser-local tools remain available without consuming these AI allowances.",
+    a: "No. A free account receives 1 Arkana reading, 1 basic birth chart, and 2 AI chat messages in total. Luna and Seren share the same 2-message chat allowance. Browser-local tools remain available without consuming these AI allowances.",
   },
   {
     q: "How are Luna and Seren different?",

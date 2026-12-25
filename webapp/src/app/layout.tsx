@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { CosmicBackdrop } from "@/components/landing/CosmicBackdrop";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { ASSETS } from "@/lib/assets";
+import { siteConfig } from "@/lib/seo/site";
 import "./globals.css";
 
 const dmSans = localFont({
@@ -55,9 +56,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
-  title: "Arcana: Free Tarot Reading Online",
-  description:
-    "Free AI tarot reading, personalized daily horoscope, birth chart insights, and zodiac compatibility in one mystical experience.",
+  title: `${siteConfig.name}: Free Tarot Reading Online`,
+  description: siteConfig.description,
   openGraph: {
     images: [{ url: ASSETS.brand.preview }],
   },

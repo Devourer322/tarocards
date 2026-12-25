@@ -11,6 +11,8 @@ export type SubscriptionPlan = "FREE" | "PLUS" | "PRO";
 export type UserAccessSnapshot = {
   subscriptionPlan: SubscriptionPlan;
   availablePractice: number;
+  /** null — онбординг не завершён (mobile: первая карта дня). */
+  onboardingCompletedAt?: string | null;
 } | null;
 
 /** Базовые расклады без списания кредитов (см. reading-access-catalog). */

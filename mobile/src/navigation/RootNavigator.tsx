@@ -14,6 +14,9 @@ import { PracticeCategoryScreen } from '../screens/PracticeCategoryScreen';
 import { HistoryScreen } from '../screens/HistoryScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { PracticeScreen } from '../screens/PracticeScreen';
+import { OnboardingScreen } from '../screens/OnboardingScreen';
+import { PremiumScreen } from '../screens/PremiumScreen';
+import { needsOnboarding } from '../lib/onboarding/needs-onboarding';
 import { getPracticeDefinition } from '../practices/practice-catalog';
 import type { ImplementedReadingId } from '../practices/implemented-readings';
 import type { MainTabParamList, RootStackParamList } from './types';
@@ -131,11 +134,20 @@ export function RootNavigator() {
     );
   }
 
+  if (needsOnboarding(user)) {
+    return (
+      <View style={styles.onboardingShell}>
+        <OnboardingScreen />
+      </View>
+    );
+  }
+
   return (
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: '#1a1028' }, headerTintColor: '#f5e6c8' }}>
         <Stack.Screen name="MainTabs" component={MainTabs} options={{ headerShown: false }} />
         <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: 'Профиль' }} />
+        <Stack.Screen name="Premium" component={PremiumScreen} options={{ title: 'Подписка' }} />
         <Stack.Screen name="History" component={HistoryScreen} options={{ title: 'История' }} />
         <Stack.Screen
           name="Practice"
@@ -152,6 +164,10 @@ export function RootNavigator() {
 }
 
 const styles = StyleSheet.create({
+  onboardingShell: {
+    flex: 1,
+    backgroundColor: '#120a1c',
+  },
   boot: {
     flex: 1,
     justifyContent: 'center',
