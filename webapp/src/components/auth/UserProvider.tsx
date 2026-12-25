@@ -35,6 +35,8 @@ function mapSessionToUser(session: Session): PublicUser | null {
     availablePractice: session.user.availablePractice ?? 2,
     subscriptionPlan: session.user.subscriptionPlan ?? "FREE",
     birthDate,
+    birthTimeApprox: null,
+    onboardingCompletedAt: null,
     createdAt,
     isGuest: isGuestUser({ email, googleId, telegramId }),
   };

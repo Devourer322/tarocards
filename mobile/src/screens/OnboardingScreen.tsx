@@ -58,6 +58,19 @@ function sleep(ms: number): Promise<void> {
   });
 }
 
+function staticMeaningFromExtras(extras: Record<string, unknown> | undefined): string {
+  const cards = extras?.cards;
+  if (!Array.isArray(cards) || cards.length === 0) {
+    return '';
+  }
+  const first = cards[0];
+  if (!first || typeof first !== 'object') {
+    return '';
+  }
+  const meaning = (first as { meaning?: unknown }).meaning;
+  return typeof meaning === 'string' ? meaning : '';
+}
+
 export function OnboardingScreen() {
   const { user, refreshUser, applyUser } = useAuth();
   const insets = useSafeAreaInsets();
@@ -190,6 +203,7 @@ export function OnboardingScreen() {
       setCeremonyPhase('prepare');
       setPrepStage(0);
       setWaitingForApi(true);
+      setCardName(null);
       setCardMeaning(null);
       setShowTyping(false);
 
@@ -197,28 +211,45 @@ export function OnboardingScreen() {
         setPrepStage((s) => s + 1);
       }, PREPARATION_STAGE_MS);
 
-      let apiError: string | null = null;
+      let ctxError: string | null = null;
       let headline = 'Карта дня';
       let summary = '';
+      let staticMeaning = '';
       let savePayload: Record<string, unknown> = {};
 
       const apiPromise = (async () => {
         try {
           const ctxResponse = await buildReadingContext('tarot-daily', { cardId });
-          const gen = await generateReading('tarot-daily', ctxResponse.context, 'ru');
           headline = ctxResponse.headline ?? headline;
-          summary = gen.text;
+          staticMeaning = staticMeaningFromExtras(ctxResponse.resultExtras);
+          summary = staticMeaning;
+
+          try {
+            const gen = await generateReading('tarot-daily', ctxResponse.context, 'ru');
+            if (gen.text.trim().length > 0) {
+              summary = gen.text;
+            }
+          } catch {
+            if (!summary.trim()) {
+              summary = 'Карта открыла послание. Полный текст подтянется, когда сеть снова будет стабильна.';
+            }
+          }
+
           savePayload = {
             version: 1,
             readingId: 'tarot-daily',
             completedAt: new Date().toISOString(),
-            summary: gen.text,
+            summary,
             ...(ctxResponse.resultExtras ?? {}),
           };
-          await savePractice('tarot-daily', savePayload);
-          await updateProfile({ completeOnboarding: true });
+
+          try {
+            await savePractice('tarot-daily', savePayload);
+          } catch {
+            // История — желательно, но не блокируем показ карты.
+          }
         } catch (e) {
-          apiError = e instanceof Error ? e.message : 'Ошибка карты дня';
+          ctxError = e instanceof Error ? e.message : 'Не удалось открыть карту';
         } finally {
           setWaitingForApi(false);
         }
@@ -227,15 +258,18 @@ export function OnboardingScreen() {
       await Promise.all([sleep(PREPARATION_MIN_MS), apiPromise]);
       clearInterval(stageTimer);
 
-      setCeremonyOpen(false);
-
-      if (apiError) {
-        setError(apiError);
+      if (ctxError || !summary.trim()) {
+        setCeremonyOpen(false);
+        setError(ctxError ?? 'Не удалось загрузить карту');
         setSelectedCardId(null);
         return;
       }
 
+      setCeremonyPhase('lock');
       setCardName(headline);
+      await sleep(550);
+
+      setCeremonyOpen(false);
       setCardMeaning(summary);
       setShowTyping(true);
     },
@@ -244,8 +278,12 @@ export function OnboardingScreen() {
 
   const enterApp = async () => {
     setBusy(true);
+    setError(null);
     try {
+      await updateProfile({ completeOnboarding: true });
       await refreshUser();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Не удалось завершить онбординг');
     } finally {
       setBusy(false);
     }
@@ -351,9 +389,9 @@ export function OnboardingScreen() {
           <>
             <Text style={styles.title}>Выберите карту дня</Text>
             <Text style={styles.hint}>Интуитивно тянитесь к одной из трёх карт.</Text>
-            {cardMeaning && selectedCardId ? (
+            {selectedCardId && cardName ? (
               <View style={styles.revealBlock}>
-                <TarotCardImage cardId={selectedCardId} cardName={cardName ?? undefined} compact />
+                <TarotCardImage cardId={selectedCardId} cardName={cardName} size="medium" />
                 <Text style={styles.cardTitle}>{cardName}</Text>
                 <Text style={styles.meaning}>{displayedMeaning}</Text>
                 <Pressable
@@ -436,6 +474,7 @@ export function OnboardingScreen() {
         waitingForApi={waitingForApi}
         focalValue="✦"
         title="Карта дня"
+        revealedTarotCardId={ceremonyPhase === 'lock' ? selectedCardId : null}
       />
     </View>
   );
@@ -532,7 +571,13 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(232, 197, 71, 0.35)',
   },
   cardBack: { width: '100%', height: '100%' },
-  revealBlock: { alignItems: 'center', marginTop: 8 },
+  revealBlock: {
+    alignItems: 'center',
+    marginTop: 8,
+    width: '100%',
+    maxWidth: 340,
+    alignSelf: 'center',
+  },
   cardTitle: {
     color: '#f5e6c8',
     fontSize: 18,

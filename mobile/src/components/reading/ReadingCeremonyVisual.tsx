@@ -2,16 +2,24 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Image, StyleSheet, Text, View } from 'react-native';
 import type { PracticeCategory } from '../../practices/implemented-readings';
 import { TAROT_CARD_BACK_SOURCE } from '../../lib/tarot/tarotImageSources.generated';
+import { TarotCardImage } from './TarotCardImage';
 
 type Props = {
   category: PracticeCategory;
   phase: 'prepare' | 'spin' | 'lock';
   focalValue: string;
+  /** Лицо выбранной карты (онбординг / карта дня с выбором). */
+  revealedTarotCardId?: string | null;
 };
 
 const ASTRO_SYMBOLS = ['✦', '☽', '✧', '☉'] as const;
 
-export function ReadingCeremonyVisual({ category, phase, focalValue }: Props) {
+export function ReadingCeremonyVisual({
+  category,
+  phase,
+  focalValue,
+  revealedTarotCardId,
+}: Props) {
   const pulse = useRef(new Animated.Value(0)).current;
   const spin = useRef(new Animated.Value(0)).current;
   const wobble = useRef(new Animated.Value(0)).current;
@@ -70,6 +78,14 @@ export function ReadingCeremonyVisual({ category, phase, focalValue }: Props) {
   });
 
   if (category === 'tarot') {
+    if (phase === 'lock' && revealedTarotCardId) {
+      return (
+        <View style={styles.tarotRevealSlot}>
+          <TarotCardImage cardId={revealedTarotCardId} size="medium" />
+        </View>
+      );
+    }
+
     return (
       <Animated.View
         style={[
@@ -107,8 +123,12 @@ export function ReadingCeremonyVisual({ category, phase, focalValue }: Props) {
 }
 
 const styles = StyleSheet.create({
+  tarotRevealSlot: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   tarotWrap: {
-    width: 180,
+    width: 200,
     aspectRatio: 2 / 3,
     borderRadius: 14,
     overflow: 'hidden',
