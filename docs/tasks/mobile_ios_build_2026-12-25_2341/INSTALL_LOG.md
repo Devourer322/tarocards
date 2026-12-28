@@ -66,3 +66,20 @@ cp mobile/.env.example mobile/.env
 ## Не сделано
 
 - URL scheme в `Info.plist` для Google OAuth redirect (нужно при включении Google-входа на iOS).
+
+## После git pull / merge (2026-12-28)
+
+| Шаг | Результат |
+|-----|-----------|
+| `npm install` (корень) | OK, Prisma generate |
+| `npm --prefix mobile install` | OK (+16 пакетов, `react-native-iap` 14.x) |
+| `npm run mobile:sync-assets` | OK, 79 файлов таро |
+| `pod install` (`mobile/ios`) | OK, **102** pods; **NitroIap 14.7.3** (старый RNIap снят) |
+| Прод API | `GET https://arkanataro.duckdns.org/api/health` → `database: ok` |
+| `mobile/.env` | `API_BASE_URL=https://arkanataro.duckdns.org` (без изменений) |
+| Bundle id | **`com.arkana`** (как INDEX и Play; см. merge `bb77a88`) |
+| `xcodebuild` Simulator Debug | **BUILD SUCCEEDED** |
+
+Коммиты `master` впереди origin: WIP + merge (+ при необходимости коммит `Podfile.lock` после pod install).
+
+Запуск на физическом iPhone: Metro `npm run mobile:start`, затем `npm run mobile:ios -- --device "…"` или UDID из `xcrun devicectl list devices`.
