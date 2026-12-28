@@ -9,8 +9,8 @@
 | Тип | Зачем | Поля |
 |-----|-------|------|
 | **Web application** | Сайт + `webClientId` для Android Google Sign-In | Origins + redirect как в [google-oauth-local.md](../../../features/google-oauth-local.md) |
-| **Android** | idToken с `aud` = Android client id | Package: `com.arcana.app`, SHA-1 **debug** и **release** |
-| **iOS** (если Google на iPhone) | iOS Google Sign-In | Bundle ID: `com.arcana.app` |
+| **Android** | idToken с `aud` = Android client id | Package: `com.arkana.app`, SHA-1 **debug** и **release** |
+| **iOS** (если Google на iPhone) | iOS Google Sign-In | Bundle ID: `com.arkana.app` |
 
 SHA-1 debug (Windows, из `mobile/android`):
 
@@ -43,7 +43,11 @@ AUTH_URL=http://localhost:3000
 API_BASE_URL=http://127.0.0.1:3000
 # Тот же Web client id, что AUTH_GOOGLE_ID:
 GOOGLE_WEB_CLIENT_ID=123456789-xxxx.apps.googleusercontent.com
+# iOS (OAuth client типа iOS, bundle com.arkana.app):
+GOOGLE_IOS_CLIENT_ID=123456789-zzzz.apps.googleusercontent.com
 ```
+
+На iOS `GoogleSignin.configure()` вызывается только перед входом через Google (не при старте), чтобы гостевой режим работал без plist.
 
 После правки: пересборка JS-бандла / APK, `adb reverse` для USB.
 
@@ -64,7 +68,7 @@ GOOGLE_WEB_CLIENT_ID=123456789-xxxx.apps.googleusercontent.com
 
 ### B2. developer.apple.com
 
-1. **Identifiers → App ID** `com.arcana.app` → включить **Sign In with Apple**.
+1. **Identifiers → App ID** `com.arkana.app` → включить **Sign In with Apple**.
 2. **Keys** → новый ключ с Sign In with Apple → скачать `.p8` (один раз), записать **Key ID**.
 3. **Identifiers → Services ID** (для web NextAuth, если нужен вход на сайте):
    - Service ID, domain + return URL вида `https://your-domain/api/auth/callback/apple`.
@@ -76,7 +80,7 @@ GOOGLE_WEB_CLIENT_ID=123456789-xxxx.apps.googleusercontent.com
 AUTH_APPLE_ID=com.arcana.service          # Services ID (web)
 AUTH_APPLE_SECRET=...                     # client secret из .p8 (генерируется периодически для NextAuth)
 # Для verify mobile identity token:
-APPLE_BUNDLE_ID=com.arcana.app
+APPLE_BUNDLE_ID=com.arkana.app
 APPLE_TEAM_ID=XXXXXXXXXX
 APPLE_KEY_ID=XXXXXXXXXX
 APPLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"

@@ -7,12 +7,16 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { Platform } from 'react-native';
 import {
   GoogleSignin,
   isCancelledResponse,
   isSuccessResponse,
 } from '@react-native-google-signin/google-signin';
-import { GOOGLE_WEB_CLIENT_ID } from '../config/env';
+import {
+  configureGoogleSignIn,
+  isGoogleSignInConfigured,
+} from './configureGoogleSignIn';
 import { getMe, loginAsGuest, loginWithGoogleIdToken, logoutMobile } from '../api/client';
 import type { PublicUser } from '../api/types';
 import { clearSession, loadSession } from './tokenStorage';
@@ -60,13 +64,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setBootError(null);
   }, []);
 
-  useEffect(() => {
-    GoogleSignin.configure({
-      webClientId: GOOGLE_WEB_CLIENT_ID || undefined,
-      offlineAccess: false,
-    });
-  }, []);
-
   const refreshUser = useCallback(async () => {
     setBootError(null);
     const showBootScreen = userRef.current === null;
@@ -93,13 +90,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [refreshUser]);
 
   const signInWithGoogle = useCallback(async () => {
-    if (!GOOGLE_WEB_CLIENT_ID) {
-      throw new Error(
-        'GOOGLE_WEB_CLIENT_ID не задан в сборке. Нужен Web client ID (не Android) в mobile/.env',
-      );
+    if (!isGoogleSignInConfigured()) {
+      const hint =
+        Platform.OS === 'ios'
+          ? 'Задайте GOOGLE_WEB_CLIENT_ID и GOOGLE_IOS_CLIENT_ID в mobile/.env и пересоберите приложение.'
+          : 'Задайте GOOGLE_WEB_CLIENT_ID в mobile/.env и пересоберите приложение.';
+      throw new Error(hint);
     }
 
-    await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    configureGoogleSignIn();
+
+    if (Platform.OS === 'android') {
+      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    }
     const result = await GoogleSignin.signIn();
 
     if (isCancelledResponse(result)) {
