@@ -26,6 +26,7 @@
     "mobile:sync-assets": "npm --prefix mobile run sync-assets",
     "mobile:start": "npm --prefix mobile start",
     "mobile:android": "npm --prefix mobile run android",
+    "mobile:ios": "npm --prefix mobile run ios",
     "mobile:apk": "npm --prefix mobile run android:apk",
     "mobile:install-debug": "npm --prefix mobile run android:install-debug",
     "brand:sync-icons": "node scripts/sync-brand-icons.mjs"

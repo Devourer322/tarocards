@@ -1,4 +1,4 @@
-package com.arcana.app
+package com.arkana.app
 
 import android.app.Application
 import com.facebook.react.PackageList

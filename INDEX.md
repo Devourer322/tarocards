@@ -77,7 +77,8 @@ arcana/
 ## Mobile (React Native CLI, в разработке)
 
 - План и цикл M7: [`docs/tasks/react_native_mobile_app_2026-12-21_1500/README.md`](./docs/tasks/react_native_mobile_app_2026-12-21_1500/README.md)
-- Клиент: **`mobile/`** (React Native 0.89, `com.arcana.app`) — `npm run mobile:sync-assets` (колода из `webapp/public/tarot`), `mobile:start` / `mobile:apk`; бренд-иконки: `npm run brand:sync-icons` (источник `webapp/public/assets/brand/icon-source.jpg`); **4 вкладки** (таро / нум / астр / руны), в шапке **Войти** или профиль; история из профиля — [`mobile_landing_nav_2026-12-21_1808`](./docs/tasks/mobile_landing_nav_2026-12-21_1808/README.md)
+- Клиент: **`mobile/`** (React Native 0.89, bundle/package **`com.arkana.app`**, бренд **Arkana** / **Аркана**) — `npm run mobile:sync-assets` (колода из `webapp/public/tarot`), `mobile:start` / `mobile:android` / **`mobile:ios`** / `mobile:apk`; бренд-иконки: `npm run brand:sync-icons` (источник `webapp/public/assets/brand/icon-source.jpg`); **4 вкладки** (таро / нум / астр / руны), в шапке **Войти** или профиль; история из профиля — [`mobile_landing_nav_2026-12-21_1808`](./docs/tasks/mobile_landing_nav_2026-12-21_1808/README.md)
+- **iOS-сборка после clone:** [`mobile_ios_build_2026-12-25_2341`](./docs/tasks/mobile_ios_build_2026-12-25_2341/README.md)
 - Бэкенд: Route Handlers + `POST /api/readings/context` (сборка расклада на сервере), `GET /api/astrology/birth-cities`
 - Auth: Bearer JWT — `/api/mobile/auth/*`; по умолчанию **гость** (`POST .../guest`), Google в профиле (привязка)
 - **19 практик** на Home — см. [WAVE2_COMPLETE.md](./docs/tasks/react_native_mobile_app_2026-12-21_1500/WAVE2_COMPLETE.md)

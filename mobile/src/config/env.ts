@@ -14,3 +14,6 @@ const API_BASE_URL_RAW = trimEnv(process.env.API_BASE_URL);
 export const API_BASE_URL = (API_BASE_URL_RAW || DEFAULT_API).replace(/\/$/, '');
 
 export const GOOGLE_WEB_CLIENT_ID = trimEnv(process.env.GOOGLE_WEB_CLIENT_ID);
+
+/** iOS OAuth client id из Google Cloud (тип iOS, bundle com.arkana.app). Не Web и не Android id. */
+export const GOOGLE_IOS_CLIENT_ID = trimEnv(process.env.GOOGLE_IOS_CLIENT_ID);

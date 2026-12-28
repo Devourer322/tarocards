@@ -9,7 +9,7 @@
 
 ## Вне скоупа
 
-- Пакет `com.arcana.app`, папка репозитория `arcana`, термины таро *Major/Minor Arcana*.
+- Папка репозитория `arcana`, термины таро *Major/Minor Arcana*. (Bundle id mobile с 2026-12-26: **`com.arkana.app`** — см. [BUNDLE_ID.md](../mobile_ios_build_2026-12-25_2341/BUNDLE_ID.md).)
 
 ## Команда
 

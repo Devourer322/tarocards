@@ -1,4 +1,4 @@
-package com.arcana.app
+package com.arkana.app
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
