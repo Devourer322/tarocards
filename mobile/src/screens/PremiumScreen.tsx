@@ -7,7 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import type { Subscription } from 'react-native-iap';
+import type { StoreSubscriptionProduct } from '../lib/billing/iap';
 import { useAuth } from '../auth/AuthContext';
 import {
   fetchBillingCatalog,
@@ -22,24 +22,17 @@ import {
 } from '../lib/billing/iap';
 import { premiumUi } from '../i18n/premium-strings';
 
-type BillingPeriod = 'monthly' | 'yearly';
-
-function priceLabel(sub: Subscription | undefined): string {
+function priceLabel(sub: StoreSubscriptionProduct | undefined): string {
   if (!sub) {
     return '—';
   }
-  return (
-    sub.localizedPrice ??
-    sub.subscriptionOfferDetails?.[0]?.pricingPhases?.pricingPhaseList?.[0]?.formattedPrice ??
-    '—'
-  );
+  return sub.displayPrice ?? '—';
 }
 
 export function PremiumScreen() {
   const { user, applyUser } = useAuth();
-  const [period, setPeriod] = useState<BillingPeriod>('yearly');
   const [catalog, setCatalog] = useState<MobileStoreProductDefinition[]>([]);
-  const [storeSubs, setStoreSubs] = useState<Subscription[]>([]);
+  const [storeSubs, setStoreSubs] = useState<StoreSubscriptionProduct[]>([]);
   const [busySku, setBusySku] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -96,15 +89,17 @@ export function PremiumScreen() {
   }, [applyUser, refreshCatalog]);
 
   const subsById = useMemo(() => {
-    const map = new Map<string, Subscription>();
+    const map = new Map<string, StoreSubscriptionProduct>();
     for (const sub of storeSubs) {
-      map.set(sub.productId, sub);
+      map.set(sub.id, sub);
     }
     return map;
   }, [storeSubs]);
 
-  const plusProduct = catalog.find((p) => p.plan === 'PLUS' && p.period === period);
-  const proProduct = catalog.find((p) => p.plan === 'PRO' && p.period === period);
+  const plusProducts = useMemo(
+    () => [...catalog].sort((a, b) => a.months - b.months),
+    [catalog],
+  );
 
   const onBuy = (productId: string) => {
     setError(null);
@@ -135,44 +130,21 @@ export function PremiumScreen() {
         </Text>
       ) : null}
 
-      <View style={styles.toggleRow}>
-        <Pressable
-          style={[styles.toggle, period === 'monthly' && styles.toggleActive]}
-          onPress={() => setPeriod('monthly')}
-        >
-          <Text style={[styles.toggleText, period === 'monthly' && styles.toggleTextActive]}>
-            {premiumUi.monthly}
-          </Text>
-        </Pressable>
-        <Pressable
-          style={[styles.toggle, period === 'yearly' && styles.toggleActive]}
-          onPress={() => setPeriod('yearly')}
-        >
-          <Text style={[styles.toggleText, period === 'yearly' && styles.toggleTextActive]}>
-            {premiumUi.yearly}
-          </Text>
-        </Pressable>
-      </View>
+      {plusProducts.length > 0 && storeSubs.length === 0 ? (
+        <Text style={styles.storeHint}>{premiumUi.storeUnavailable}</Text>
+      ) : null}
 
-      <PlanCard
-        name="Plus"
-        description={plusProduct?.subtitleRu ?? premiumUi.plusHint}
-        price={priceLabel(plusProduct ? subsById.get(plusProduct.productId) : undefined)}
-        onPress={() => plusProduct && onBuy(plusProduct.productId)}
-        busy={plusProduct ? busySku === plusProduct.productId : false}
-        disabled={!plusProduct}
-        highlight={false}
-      />
-
-      <PlanCard
-        name="Pro"
-        description={proProduct?.subtitleRu ?? premiumUi.proHint}
-        price={priceLabel(proProduct ? subsById.get(proProduct.productId) : undefined)}
-        onPress={() => proProduct && onBuy(proProduct.productId)}
-        busy={proProduct ? busySku === proProduct.productId : false}
-        disabled={!proProduct}
-        highlight
-      />
+      {plusProducts.map((product) => (
+        <PeriodCard
+          key={product.productId}
+          product={product}
+          price={priceLabel(subsById.get(product.productId))}
+          onPress={() => onBuy(product.productId)}
+          busy={busySku === product.productId}
+          disabled={!subsById.has(product.productId)}
+          highlight={product.months === 12}
+        />
+      ))}
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
@@ -181,17 +153,15 @@ export function PremiumScreen() {
   );
 }
 
-function PlanCard({
-  name,
-  description,
+function PeriodCard({
+  product,
   price,
   onPress,
   busy,
   disabled,
   highlight,
 }: {
-  name: string;
-  description: string;
+  product: MobileStoreProductDefinition;
   price: string;
   onPress: () => void;
   busy: boolean;
@@ -201,9 +171,9 @@ function PlanCard({
   return (
     <View style={[styles.card, highlight && styles.cardHighlight]}>
       {highlight ? <Text style={styles.badge}>{premiumUi.popular}</Text> : null}
-      <Text style={styles.cardName}>{name}</Text>
+      <Text style={styles.cardName}>{product.titleRu}</Text>
       <Text style={styles.cardPrice}>{price}</Text>
-      <Text style={styles.cardDesc}>{description}</Text>
+      <Text style={styles.cardDesc}>{product.subtitleRu}</Text>
       <Pressable
         style={[styles.buyBtn, disabled && styles.buyBtnDisabled]}
         disabled={disabled || busy}
@@ -233,18 +203,6 @@ const styles = StyleSheet.create({
   hint: { color: '#a894c9', lineHeight: 21, marginTop: 8, marginBottom: 12 },
   current: { color: '#c9b8e0', marginBottom: 16 },
   currentAccent: { color: '#e8c547', fontWeight: '700' },
-  toggleRow: { flexDirection: 'row', gap: 10, marginBottom: 20 },
-  toggle: {
-    flex: 1,
-    paddingVertical: 10,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#3a2558',
-    alignItems: 'center',
-  },
-  toggleActive: { borderColor: '#e8c547', backgroundColor: '#2a1f3d' },
-  toggleText: { color: '#a894c9', fontWeight: '600' },
-  toggleTextActive: { color: '#f5e6c8' },
   card: {
     backgroundColor: '#1a1028',
     borderRadius: 16,
@@ -266,7 +224,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     overflow: 'hidden',
   },
-  cardName: { color: '#f5e6c8', fontSize: 20, fontWeight: '700' },
+  cardName: { color: '#f5e6c8', fontSize: 18, fontWeight: '700' },
   cardPrice: { color: '#e8c547', fontSize: 22, fontWeight: '700', marginTop: 6 },
   cardDesc: { color: '#c9b8e0', lineHeight: 20, marginTop: 10, marginBottom: 16 },
   buyBtn: {
@@ -279,6 +237,17 @@ const styles = StyleSheet.create({
   },
   buyBtnDisabled: { opacity: 0.5 },
   buyBtnText: { color: '#1a1028', fontWeight: '700', fontSize: 16 },
+  storeHint: {
+    color: '#d4b896',
+    fontSize: 13,
+    lineHeight: 20,
+    marginBottom: 14,
+    padding: 12,
+    backgroundColor: 'rgba(232, 197, 71, 0.08)',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(232, 197, 71, 0.25)',
+  },
   error: { color: '#ff9a9a', marginTop: 8, lineHeight: 20, textAlign: 'center' },
   legal: { color: '#8f7dad', fontSize: 12, lineHeight: 18, marginTop: 16, textAlign: 'center' },
 });

@@ -37,6 +37,7 @@ import { PracticeAccessBadge } from '../components/reading/PracticeAccessBadge';
 import { PremiumUpsellModal } from '../components/subscription/PremiumUpsellModal';
 import { useAuth } from '../auth/AuthContext';
 import { isPracticePremiumLocked } from '../lib/reading/isPremiumLocked';
+import { canSubmitPractice, preparePracticeInput } from '../lib/reading/prepare-practice-input';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Practice'>;
 
@@ -174,6 +175,18 @@ export function PracticeScreen({ route, navigation }: Props) {
     })();
   }, [needsCities]);
 
+  useEffect(() => {
+    setValues({});
+    setError(null);
+    setSaved(false);
+    setSaveWarning(null);
+    setSummary(null);
+    setHeadline(null);
+    setResultExtras(null);
+    setShowTyping(false);
+    runGeneration.current += 1;
+  }, [readingId]);
+
   if (!definition) {
     return (
       <View style={styles.root}>
@@ -223,6 +236,12 @@ export function PracticeScreen({ route, navigation }: Props) {
 
     if (gate && !gate.canStart) {
       setError(gate.blockMessage ?? ui.needSubscription);
+      return;
+    }
+
+    const prepared = preparePracticeInput(definition, values);
+    if (!prepared.ok) {
+      setError(prepared.message);
       return;
     }
 
@@ -280,7 +299,7 @@ export function PracticeScreen({ route, navigation }: Props) {
 
     const apiPromise = (async () => {
       try {
-        const ctxResponse = await buildReadingContext(readingId, values);
+        const ctxResponse = await buildReadingContext(readingId, prepared.input);
         const gen = await generateReading(readingId, ctxResponse.context, 'ru');
         const savePayload = {
           version: 1,
@@ -296,7 +315,12 @@ export function PracticeScreen({ route, navigation }: Props) {
           savePayload,
         };
       } catch (e) {
-        apiError = e instanceof Error ? e.message : 'Ошибка практики';
+        if (e instanceof ApiError && e.message === 'Invalid reading or input') {
+          apiError =
+            'Не хватает данных для расклада. Проверьте все поля формы (для «Да/нет» — вопрос от 5 символов).';
+        } else {
+          apiError = e instanceof Error ? e.message : 'Ошибка практики';
+        }
       } finally {
         setWaitingForApi(false);
       }
@@ -430,7 +454,14 @@ export function PracticeScreen({ route, navigation }: Props) {
         );
       })}
 
-      <Pressable style={[styles.button, busy && styles.buttonBusy]} onPress={() => void run()} disabled={busy}>
+      <Pressable
+        style={[
+          styles.button,
+          (busy || !canSubmitPractice(definition, values)) && styles.buttonBusy,
+        ]}
+        onPress={() => void run()}
+        disabled={busy || !canSubmitPractice(definition, values)}
+      >
         <Text style={styles.buttonText}>{busy ? 'Смотрим знаки…' : ui.runPractice}</Text>
       </Pressable>
 

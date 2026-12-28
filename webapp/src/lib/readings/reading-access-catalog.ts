@@ -13,8 +13,8 @@ export type ReadingAccessUi = {
   requiresPremium: boolean;
 };
 
-export const PREMIUM_BADGE = "Доступно с премиумом";
-const PREMIUM_BLOCK = "Нужна подписка Plus или Pro.";
+export const PREMIUM_BADGE = "Plus";
+const PREMIUM_BLOCK = "Нужна подписка Plus.";
 
 /** Правила бесплатного тарифа для каждой практики (19 id). */
 export const READING_FREE_ACCESS_RULES: Record<ImplementedReadingId, FreeAccessKind> = {

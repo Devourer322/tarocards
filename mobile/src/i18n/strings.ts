@@ -3,15 +3,15 @@ export const ui = {
   saved: 'Сохранено в историю',
   back: 'Назад',
   noCredits:
-    'Бесплатные расклады закончились. Расклад можно посмотреть в Plus/Pro или после пополнения лимита.',
-  needSubscription: 'Эта практика доступна с подпиской Plus или Pro (как на сайте).',
+    'Бесплатные расклады закончились. Оформите Plus или дождитесь обновления лимита.',
+  needSubscription: 'Эта практика доступна с подпиской Plus.',
   saveLimitExceeded:
     'Расклад готов, но в историю не записан: лимит бесплатных сохранений исчерпан.',
   saveFailed: 'Расклад показан, сохранить в историю не удалось.',
-  premiumBadgeShort: 'Доступно с премиумом',
-  premiumUpsellEyebrow: 'Подписка Plus / Pro',
+  premiumBadgeShort: 'Plus',
+  premiumUpsellEyebrow: 'Подписка Plus',
   premiumUpsellBodyPrefix: 'Раздел',
-  premiumUpsellBodySuffix: 'доступен только с премиум-подпиской.',
+  premiumUpsellBodySuffix: 'доступен только с Plus.',
   premiumUpsellSubscribe: 'Подписаться',
   premiumUpsellCancel: 'Отмена',
 } as const;

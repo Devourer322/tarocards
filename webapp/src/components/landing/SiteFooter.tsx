@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ASSETS } from "@/lib/assets";
-import { FOOTER_COLUMN_LINK_HREFS } from "@/lib/footer-link-hrefs";
+import { FOOTER_COLUMN_LINK_HREFS, FOOTER_LEGAL_LINK_HREFS } from "@/lib/footer-link-hrefs";
 import { useI18n } from "@/i18n/I18nProvider";
 
 export function SiteFooter() {
@@ -94,9 +94,12 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{footer.copyright}</p>
           <ul className="flex flex-wrap gap-x-4 gap-y-2">
-            {footer.legal.map((item) => (
+            {footer.legal.map((item, index) => (
               <li key={item}>
-                <Link href="#" className="hover:text-foreground">
+                <Link
+                  href={FOOTER_LEGAL_LINK_HREFS[index] ?? "#"}
+                  className="hover:text-foreground"
+                >
                   {item}
                 </Link>
               </li>

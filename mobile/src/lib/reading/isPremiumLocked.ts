@@ -18,7 +18,11 @@ export function isPracticePremiumLocked(
     return true;
   }
 
-  if (accessUi && !accessUi.canStart && accessUi.badge?.toLowerCase().includes('премиум')) {
+  if (
+    accessUi &&
+    !accessUi.canStart &&
+    (accessUi.requiresPremium || accessUi.badge === 'Plus')
+  ) {
     return true;
   }
 
@@ -33,5 +37,5 @@ export function isPremiumLocked(ui: ReadingAccessUi | undefined): boolean {
   if (ui.requiresPremium) {
     return true;
   }
-  return ui.badge?.toLowerCase().includes('премиум') ?? false;
+  return ui.badge === 'Plus';
 }

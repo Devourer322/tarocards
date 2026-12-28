@@ -13,6 +13,16 @@ import { readingsUiRu } from "@/i18n/readings/ru";
 import type { ReadingsUiMessages } from "@/i18n/readings/types";
 import type { CatalogUiCopy } from "@/i18n/catalog/types";
 import { getCatalogUiCopy } from "@/i18n/catalog";
+import {
+  deleteAccountPageEn,
+  deleteAccountPageRu,
+  type DeleteAccountPageMessages,
+} from "@/i18n/legal/delete-account";
+import { getPublicSupportEmail } from "@/lib/support-email";
+
+export type DeleteAccountPageCopy = DeleteAccountPageMessages & {
+  supportEmail: string | null;
+};
 
 export type Messages = {
   header: {
@@ -68,6 +78,7 @@ export type Messages = {
     subtitle: string;
     backHome: string;
   };
+  deleteAccountPage: DeleteAccountPageCopy;
   profile: {
     eyebrow: string;
     title: string;
@@ -194,6 +205,10 @@ const en: Messages = {
     subtitle: "Use your account to save practices and open your history.",
     backHome: "Back to home",
   },
+  deleteAccountPage: {
+    ...deleteAccountPageEn,
+    supportEmail: getPublicSupportEmail(),
+  },
   profile: {
     eyebrow: "Account",
     title: "Profile",
@@ -319,6 +334,10 @@ const ru: Messages = {
     title: "Вход",
     subtitle: "Аккаунт нужен для сохранения практик и истории.",
     backHome: "На главную",
+  },
+  deleteAccountPage: {
+    ...deleteAccountPageRu,
+    supportEmail: getPublicSupportEmail(),
   },
   profile: {
     eyebrow: "Личное",

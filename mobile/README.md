@@ -22,7 +22,7 @@ npm run mobile:sync-assets
 1. Скопируйте `mobile/.env.example` → `mobile/.env`
 2. `API_BASE_URL=http://10.0.2.2:3000` — эмулятор Android → localhost хоста
 3. `GOOGLE_WEB_CLIENT_ID` — тот же **Web client ID**, что `AUTH_GOOGLE_ID` в `webapp/.env.local` (не Android client id из формы SHA-1 — тот идёт в `AUTH_GOOGLE_ANDROID_CLIENT_ID` на сервере). После смены `.env` нужна пересборка APK (`assembleDebug`).
-4. В [Google Cloud Console](https://console.cloud.google.com/) добавьте Android OAuth client с package name **`com.arcana.app`** и SHA-1 debug-ключа
+4. В [Google Cloud Console](https://console.cloud.google.com/) добавьте Android OAuth client с package name **`com.arkana`** и SHA-1 debug/release-ключа
 
 ## Запуск
 
@@ -33,14 +33,32 @@ npm run mobile:start
 npm run mobile:android
 ```
 
-## Debug APK (телефон по USB)
+## Production release APK (удалённый API)
 
-```bash
+В `mobile/.env`:
+
+```env
+API_BASE_URL=https://arkanataro.duckdns.org
+GOOGLE_WEB_CLIENT_ID=...
+```
+
+```bat
+cd /d d:\arcana
 npm run mobile:sync-assets
-# Сборка (~15 мин первая) + копия в mobile/dist/
-npm run mobile:apk
+npm run mobile:apk:release
+npm run mobile:aab:release
+```
 
-# Телефон: «Отладка по USB», драйвер OK, adb devices → device
+- **Google Play (closed/production):** `mobile/dist/arcana-mobile-release.aab` — `mobile:aab:release` после настройки **`mobile/android/keystore.properties`** (см. `docs/tasks/google_play_release_signing_2026-12-27_2055/README.md`)
+- **Установка APK вручную:** `mobile/dist/arcana-mobile-release.apk` — `mobile:apk:release`
+
+JS bundle внутри, Metro не нужен. Release не использует cleartext HTTP.
+
+## Debug APK (локальный webapp, USB)
+
+```bat
+npm run mobile:sync-assets
+npm run mobile:apk
 npm run mobile:install-debug
 ```
 

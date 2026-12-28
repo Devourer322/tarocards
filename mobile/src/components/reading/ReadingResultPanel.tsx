@@ -1,5 +1,5 @@
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { TarotCardImage } from './TarotCardImage';
 
 type TarotCardRow = {
@@ -103,6 +103,53 @@ function RuneGlyph({ symbol, name, subtitle }: { symbol: string; name?: string; 
   );
 }
 
+function TarotThreeCardPager({ cards }: { cards: TarotCardRow[] }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const cardsKey = cards.map((c) => c.cardId).join('|');
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [cardsKey]);
+
+  const active = cards[activeIndex] ?? cards[0];
+  if (!active) {
+    return null;
+  }
+
+  return (
+    <View style={styles.section}>
+      <View style={styles.pagerTabs} accessibilityRole="tablist">
+        {cards.map((card, index) => {
+          const selected = activeIndex === index;
+          return (
+            <Pressable
+              key={`${card.cardId}-${index}`}
+              style={[styles.pagerTab, selected && styles.pagerTabActive]}
+              onPress={() => setActiveIndex(index)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected }}
+              accessibilityLabel={
+                card.positionLabel ? `${index + 1}. ${card.positionLabel}` : `Карта ${index + 1}`
+              }
+            >
+              <Text style={[styles.pagerTabNum, selected && styles.pagerTabNumActive]}>
+                {index + 1}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <View style={styles.cardSingle}>
+        {active.positionLabel ? (
+          <Text style={styles.positionLabelLarge}>{active.positionLabel}</Text>
+        ) : null}
+        <TarotCardImage cardId={active.cardId} cardName={active.cardName} size="medium" />
+        {active.cardName ? <Text style={styles.cardCaption}>{active.cardName}</Text> : null}
+      </View>
+    </View>
+  );
+}
+
 export function ReadingResultPanel({ extras }: Props) {
   if (!extras) {
     return null;
@@ -110,6 +157,10 @@ export function ReadingResultPanel({ extras }: Props) {
 
   const tarotCards = asTarotCards(extras.cards);
   if (tarotCards.length > 0) {
+    if (tarotCards.length === 3) {
+      return <TarotThreeCardPager cards={tarotCards} />;
+    }
+
     return (
       <View style={styles.section}>
         <View style={tarotCards.length > 1 ? styles.cardGrid : styles.cardSingle}>
@@ -188,6 +239,42 @@ export function ReadingResultPanel({ extras }: Props) {
 
 const styles = StyleSheet.create({
   section: { marginBottom: 16 },
+  pagerTabs: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 10,
+    marginBottom: 16,
+  },
+  pagerTab: {
+    minWidth: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: 'rgba(232, 197, 71, 0.35)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#1e1230',
+  },
+  pagerTabActive: {
+    backgroundColor: '#e8c547',
+    borderColor: '#e8c547',
+  },
+  pagerTabNum: {
+    color: '#c9b8e0',
+    fontSize: 17,
+    fontWeight: '600',
+  },
+  pagerTabNumActive: {
+    color: '#1a1028',
+  },
+  positionLabelLarge: {
+    color: '#e8c547',
+    fontSize: 13,
+    letterSpacing: 1,
+    marginBottom: 10,
+    textAlign: 'center',
+    textTransform: 'uppercase',
+  },
   cardSingle: { alignItems: 'center' },
   cardGrid: {
     flexDirection: 'row',

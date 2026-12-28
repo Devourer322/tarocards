@@ -165,7 +165,14 @@ export const landingEn: LandingMessages = {
     tagline:
       "Arkana for free tarot reading, AI horoscope, birth chart insights, natal chart guidance, and zodiac compatibility in one place.",
     copyright: "© 2025 Arkana. For entertainment purposes only.",
-    legal: ["Privacy Policy", "Refund Policy", "Content Safety Policy", "Terms of Service", "Disclaimer"],
+    legal: [
+      "Privacy Policy",
+      "Refund Policy",
+      "Content Safety Policy",
+      "Terms of Service",
+      "Disclaimer",
+      "Delete account & data",
+    ],
     githubLabel: "GitHub",
     xLabel: "X",
     columns: [

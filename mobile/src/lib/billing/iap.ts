@@ -1,14 +1,15 @@
 import { Platform } from 'react-native';
 import {
   endConnection,
+  fetchProducts,
   finishTransaction,
-  getSubscriptions,
   initConnection,
+  isUserCancelledError,
   purchaseErrorListener,
   purchaseUpdatedListener,
-  requestSubscription,
+  requestPurchase,
+  type ProductSubscription,
   type Purchase,
-  type Subscription,
 } from 'react-native-iap';
 import { verifyMobilePurchase } from '../../api/client';
 import { MOBILE_STORE_PRODUCT_IDS } from './product-ids';
@@ -17,6 +18,10 @@ export type PurchaseVerifyResult = {
   user: Awaited<ReturnType<typeof verifyMobilePurchase>>['user'];
   plan: 'PLUS' | 'PRO';
 };
+
+export type StoreSubscriptionProduct = ProductSubscription;
+
+let cachedSubscriptions: ProductSubscription[] = [];
 
 function billingPlatform(): 'google' | 'apple' {
   return Platform.OS === 'ios' ? 'apple' : 'google';
@@ -28,14 +33,25 @@ function purchaseIdentifiers(purchase: Purchase): {
 } {
   const transactionId =
     purchase.transactionId?.trim() ||
-    purchase.transactionReceipt?.trim() ||
     purchase.purchaseToken?.trim() ||
+    purchase.id?.trim() ||
     '';
 
   return {
     transactionId,
     purchaseToken: purchase.purchaseToken ?? undefined,
   };
+}
+
+function offerTokenForProduct(product: ProductSubscription | undefined): string | undefined {
+  if (!product) {
+    return undefined;
+  }
+  const modern = product.subscriptionOffers?.[0]?.offerTokenAndroid;
+  if (modern) {
+    return modern;
+  }
+  return product.subscriptionOfferDetailsAndroid?.[0]?.offerToken;
 }
 
 export async function connectBillingStore(): Promise<void> {
@@ -46,8 +62,15 @@ export async function disconnectBillingStore(): Promise<void> {
   await endConnection();
 }
 
-export async function loadSubscriptionProducts(): Promise<Subscription[]> {
-  return getSubscriptions({ skus: [...MOBILE_STORE_PRODUCT_IDS] });
+export async function loadSubscriptionProducts(): Promise<ProductSubscription[]> {
+  const products = await fetchProducts({
+    skus: [...MOBILE_STORE_PRODUCT_IDS],
+    type: 'subs',
+  });
+  cachedSubscriptions = products.filter(
+    (p): p is ProductSubscription => p.type === 'subs',
+  );
+  return cachedSubscriptions;
 }
 
 export function subscribeToPurchases(
@@ -79,7 +102,7 @@ export function subscribeToPurchases(
   });
 
   const subErr = purchaseErrorListener((error) => {
-    if (error.code === 'E_USER_CANCELLED') {
+    if (isUserCancelledError(error)) {
       return;
     }
     onError(error.message || 'Ошибка покупки');
@@ -92,8 +115,28 @@ export function subscribeToPurchases(
 }
 
 export async function requestStoreSubscription(productId: string): Promise<void> {
-  await requestSubscription({
-    sku: productId,
-    subscriptionOffers: Platform.OS === 'android' ? undefined : undefined,
+  const product = cachedSubscriptions.find((p) => p.id === productId);
+  const offerToken = offerTokenForProduct(product);
+
+  if (Platform.OS === 'android') {
+    await requestPurchase({
+      type: 'subs',
+      request: {
+        google: {
+          skus: [productId],
+          subscriptionOffers: offerToken
+            ? [{ sku: productId, offerToken }]
+            : undefined,
+        },
+      },
+    });
+    return;
+  }
+
+  await requestPurchase({
+    type: 'subs',
+    request: {
+      apple: { sku: productId },
+    },
   });
 }

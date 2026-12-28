@@ -18,7 +18,7 @@ test("free — tarot-daily только премиум", () => {
     },
     null,
   );
-  assert.equal(ui.badge, "Доступно с премиумом");
+  assert.equal(ui.badge, "Plus");
   assert.equal(ui.canStart, false);
   assert.equal(ui.requiresPremium, true);
 });

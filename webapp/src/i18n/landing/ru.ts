@@ -171,6 +171,7 @@ export const landingRu: LandingMessages = {
       "Безопасность контента",
       "Условия использования",
       "Отказ от ответственности",
+      "Удаление аккаунта и данных",
     ],
     githubLabel: "GitHub",
     xLabel: "X",

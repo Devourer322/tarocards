@@ -33,26 +33,7 @@ const files = [
     url: "https://www.aitarot.pro/preview.png",
     dest: "brand/preview.png",
   },
-  {
-    url: "https://www.aitarot.pro/imgs/tarot/major/17-star.webp",
-    dest: "tarot/major/17-star.webp",
-  },
-  {
-    url: "https://www.aitarot.pro/imgs/tarot/major/18-moon.webp",
-    dest: "tarot/major/18-moon.webp",
-  },
-  {
-    url: "https://www.aitarot.pro/imgs/tarot/major/19-sun.webp",
-    dest: "tarot/major/19-sun.webp",
-  },
-  {
-    url: "https://www.aitarot.pro/imgs/tarot/major/00-fool.webp",
-    dest: "tarot/major/00-fool.webp",
-  },
-  {
-    url: "https://www.aitarot.pro/imgs/tarot/card-back.webp",
-    dest: "tarot/card-back.webp",
-  },
+  // CosmicBackdrop majors + card-back: локальные Arkana (см. public/assets/tarot/_sources/backdrop-v2, scripts/convert-backdrop-tarot.mjs)
   {
     url: "https://cdn.aitarot.pro/tarot/scenarios/v2/thumbs/yearly.webp",
     dest: "tarot/scenarios/yearly.webp",

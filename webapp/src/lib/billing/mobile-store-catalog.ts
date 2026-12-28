@@ -1,45 +1,53 @@
 import type { SubscriptionPlan } from "@/lib/readings/access-tier";
 
-export type MobileStoreBillingPeriod = "monthly" | "yearly";
+export type PlusBillingMonths = 1 | 3 | 6 | 12;
 
 export type MobileStoreProductDefinition = {
   productId: string;
-  plan: Exclude<SubscriptionPlan, "FREE">;
-  period: MobileStoreBillingPeriod;
+  plan: "PLUS";
+  months: PlusBillingMonths;
   titleRu: string;
   subtitleRu: string;
 };
 
 export const MOBILE_STORE_PRODUCTS: readonly MobileStoreProductDefinition[] = [
   {
-    productId: "arcana_plus_monthly",
+    productId: "arcana_plus_1m",
     plan: "PLUS",
-    period: "monthly",
-    titleRu: "Plus",
+    months: 1,
+    titleRu: "Plus · 1 месяц",
     subtitleRu: "Безлимитные AI-расклады, история, без рекламы",
   },
   {
-    productId: "arcana_plus_yearly",
+    productId: "arcana_plus_3m",
     plan: "PLUS",
-    period: "yearly",
-    titleRu: "Plus",
-    subtitleRu: "Оплата за год (выгоднее)",
+    months: 3,
+    titleRu: "Plus · 3 месяца",
+    subtitleRu: "Тот же доступ Plus, оплата раз в 3 месяца",
   },
   {
-    productId: "arcana_pro_monthly",
-    plan: "PRO",
-    period: "monthly",
-    titleRu: "Pro",
-    subtitleRu: "Полный доступ к астрологии и продвинутым практикам",
+    productId: "arcana_plus_6m",
+    plan: "PLUS",
+    months: 6,
+    titleRu: "Plus · 6 месяцев",
+    subtitleRu: "Тот же доступ Plus, оплата раз в полгода",
   },
   {
-    productId: "arcana_pro_yearly",
-    plan: "PRO",
-    period: "yearly",
-    titleRu: "Pro",
-    subtitleRu: "Оплата за год (выгоднее)",
+    productId: "arcana_plus_12m",
+    plan: "PLUS",
+    months: 12,
+    titleRu: "Plus · 12 месяцев",
+    subtitleRu: "Год Plus — выгоднее длинный период",
   },
 ] as const;
+
+/** Старые SKU в Play/App Store — только для verify продлений. */
+const LEGACY_PRODUCT_PLAN: Record<string, SubscriptionPlan> = {
+  arcana_plus_monthly: "PLUS",
+  arcana_plus_yearly: "PLUS",
+  arcana_pro_monthly: "PRO",
+  arcana_pro_yearly: "PRO",
+};
 
 export const MOBILE_STORE_PRODUCT_IDS = MOBILE_STORE_PRODUCTS.map((p) => p.productId);
 
@@ -51,7 +59,10 @@ export function findMobileStoreProduct(
 
 export function planFromMobileStoreProductId(productId: string): SubscriptionPlan | null {
   const def = findMobileStoreProduct(productId);
-  return def?.plan ?? null;
+  if (def) {
+    return def.plan;
+  }
+  return LEGACY_PRODUCT_PLAN[productId] ?? null;
 }
 
 export function subscriptionTierRank(plan: SubscriptionPlan): number {

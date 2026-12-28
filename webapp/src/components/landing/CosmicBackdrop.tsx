@@ -8,7 +8,7 @@ type EdgeCard = {
   hideSm?: boolean;
 };
 
-/** Порт слоя `pointer-events-none fixed inset-0` с aitarot.pro */
+/** Фоновые карты по краям экрана — ASSETS.tarot, стиль Arkana */
 const edgeCards: EdgeCard[] = [
   {
     src: ASSETS.tarot.cardBack,

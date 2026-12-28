@@ -10,6 +10,12 @@ const publicPaths = [
   "/runes",
   "/astrology",
   "/horoscope",
+  "/account/delete",
+  "/privacy",
+  "/refunds",
+  "/content-safety",
+  "/terms",
+  "/disclaimer",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

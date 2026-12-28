@@ -27,7 +27,7 @@ arcana/
 
 ## Rendering
 
-- **SSG + SEO:** `/`, каталоги `/numerology`, `/runes`, `/astrology`, `/horoscope` — `webapp/src/app/sitemap.ts`
+- **SSG + SEO:** `/`, каталоги `/numerology`, `/runes`, `/astrology`, `/horoscope`, legal **`/privacy`**, `/refunds`, `/content-safety`, `/terms`, `/disclaimer`, **`/account/delete`** — `webapp/src/app/sitemap.ts`
 - **CSR / private:** `/profile`, `/history`, `/history/[id]` (`noindex`)
 
 ## Auth / Env
@@ -77,15 +77,15 @@ arcana/
 ## Mobile (React Native CLI, в разработке)
 
 - План и цикл M7: [`docs/tasks/react_native_mobile_app_2026-12-21_1500/README.md`](./docs/tasks/react_native_mobile_app_2026-12-21_1500/README.md)
-- Клиент: **`mobile/`** (React Native 0.89, `com.arcana.app`) — `npm run mobile:sync-assets` (колода из `webapp/public/tarot`), `mobile:start` / `mobile:apk`; бренд-иконки: `npm run brand:sync-icons` (источник `webapp/public/assets/brand/icon-source.jpg`); **4 вкладки** (таро / нум / астр / руны), в шапке **Войти** или профиль; история из профиля — [`mobile_landing_nav_2026-12-21_1808`](./docs/tasks/mobile_landing_nav_2026-12-21_1808/README.md)
+- Клиент: **`mobile/`** (React Native 0.89, **`com.arkana`**) — package / bundle id — `npm run mobile:sync-assets` (колода из `webapp/public/tarot`), `mobile:start` / `mobile:apk` (debug) / **`mobile:aab:release`** (Play) / `mobile:apk:release` (sideload); бренд-иконки: `npm run brand:sync-icons` (источник `webapp/public/assets/brand/icon-source.jpg`); **4 вкладки** (таро / нум / астр / руны), в шапке **Войти** или профиль; история из профиля — [`mobile_landing_nav_2026-12-21_1808`](./docs/tasks/mobile_landing_nav_2026-12-21_1808/README.md)
 - Бэкенд: Route Handlers + `POST /api/readings/context` (сборка расклада на сервере), `GET /api/astrology/birth-cities`
 - Auth: Bearer JWT — `/api/mobile/auth/*`; по умолчанию **гость** (`POST .../guest`), Google в профиле (привязка)
 - **19 практик** на Home — см. [WAVE2_COMPLETE.md](./docs/tasks/react_native_mobile_app_2026-12-21_1500/WAVE2_COMPLETE.md)
 - **Визуалы практик (таро/руны/нум/астро)** — [`mobile_reading_visuals_parity_2026-12-22_1133`](./docs/tasks/mobile_reading_visuals_parity_2026-12-22_1133/README.md)
-- **Премиум / free бейджи и лимиты** — `GET /api/readings/access`, M7: [`mobile_premium_access_labels_2026-12-22_1546`](./docs/tasks/mobile_premium_access_labels_2026-12-22_1546/README.md)
+- **Премиум / free бейджи и лимиты** — `GET /api/readings/access`, бейдж **Plus**; IAP только Plus (1/3/6/12 мес.): [`mobile_plus_only_billing_2026-12-27_2015`](./docs/tasks/mobile_plus_only_billing_2026-12-27_2015/README.md), ранее [`mobile_premium_access_labels_2026-12-22_1546`](./docs/tasks/mobile_premium_access_labels_2026-12-22_1546/README.md)
 - **Обязательный онбординг** (дата/время, имя, профиль, карта дня) — [`mobile_onboarding_2026-12-23_1407`](./docs/tasks/mobile_onboarding_2026-12-23_1407/README.md), `PATCH /api/users/me`, `OnboardingScreen`
 - **Apple + Google sign-in (план)** — [`mobile_auth_apple_google_2026-12-23_1705`](./docs/tasks/mobile_auth_apple_google_2026-12-23_1705/README.md); Google mobile уже в коде, Apple — нет
-- **In-app подписки Plus/Pro** — [`mobile_iap_premium_2026-12-23_1850`](./docs/tasks/mobile_iap_premium_2026-12-23_1850/README.md), экран `Premium`, `react-native-iap`, `POST /api/mobile/billing/verify`
+- **In-app подписки Plus** — [`mobile_iap_premium_2026-12-23_1850`](./docs/tasks/mobile_iap_premium_2026-12-23_1850/README.md), экран `Premium`, `react-native-iap`, `POST /api/mobile/billing/verify`; **настройка Google Play Subscriptions:** [`google_play_subscriptions_setup_2026-12-27_2035`](./docs/tasks/google_play_subscriptions_setup_2026-12-27_2035/README.md); **release-подпись AAB:** [`google_play_release_signing_2026-12-27_2055`](./docs/tasks/google_play_release_signing_2026-12-27_2055/README.md)
 
 ## Infra
 

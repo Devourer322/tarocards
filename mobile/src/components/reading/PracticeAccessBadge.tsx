@@ -16,7 +16,11 @@ export function PracticeAccessBadge({
   variant = 'inline',
   premiumLocked,
 }: Props) {
-  const badge = accessUi?.badge;
+  const rawBadge = accessUi?.badge;
+  const badge =
+    rawBadge === 'Доступно с премиумом' || rawBadge?.toLowerCase().includes('премиум')
+      ? ui.premiumBadgeShort
+      : rawBadge;
   const locked = premiumLocked ?? isPremiumLocked(accessUi);
 
   if (variant === 'trailing') {

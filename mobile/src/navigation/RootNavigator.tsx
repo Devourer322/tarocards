@@ -1,6 +1,5 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { API_BASE_URL } from '../config/env';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -125,8 +124,7 @@ export function RootNavigator() {
     return (
       <View style={styles.boot}>
         <Text style={styles.bootText}>Не удалось подключиться</Text>
-        <Text style={styles.hint}>API: {API_BASE_URL}</Text>
-        <Text style={styles.error}>{bootError ?? 'Проверьте API и перезапустите приложение'}</Text>
+        <Text style={styles.error}>{bootError ?? 'Проверьте интернет и перезапустите приложение'}</Text>
         <Pressable style={styles.retry} onPress={() => void refreshUser()}>
           <Text style={styles.retryText}>Повторить</Text>
         </Pressable>
@@ -179,12 +177,6 @@ const styles = StyleSheet.create({
     marginTop: 12,
     color: '#f5e6c8',
     fontSize: 18,
-    textAlign: 'center',
-  },
-  hint: {
-    marginTop: 8,
-    color: '#a894c9',
-    fontSize: 12,
     textAlign: 'center',
   },
   error: {

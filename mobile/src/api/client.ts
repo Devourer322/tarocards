@@ -164,8 +164,8 @@ export async function getMe(): Promise<PublicUser> {
 
 export type MobileStoreProductDefinition = {
   productId: string;
-  plan: 'PLUS' | 'PRO';
-  period: 'monthly' | 'yearly';
+  plan: 'PLUS';
+  months: 1 | 3 | 6 | 12;
   titleRu: string;
   subtitleRu: string;
 };

@@ -17,3 +17,13 @@ export const FOOTER_COLUMN_LINK_HREFS: string[][] = [
   ["/draw", "/oracle", "/intention", "/birth-chart", "/compatibility"],
   ["/readings", "/#pricing", "/blog", "/about"],
 ];
+
+/** Order must match `landing.footer.legal` in ru/en i18n. */
+export const FOOTER_LEGAL_LINK_HREFS: string[] = [
+  "/privacy",
+  "/refunds",
+  "/content-safety",
+  "/terms",
+  "/disclaimer",
+  "/account/delete",
+];

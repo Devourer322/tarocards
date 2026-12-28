@@ -77,7 +77,7 @@ export function evaluateReadingStart(
   const ui = getReadingAccessUi(readingId, user, lastRunAt);
 
   if (!ui.canStart) {
-    if (ui.badge === "Доступно с премиумом") {
+    if (ui.badge === "Plus" || ui.requiresPremium) {
       return { allowed: false, reason: "subscription" };
     }
     return { allowed: false, reason: "credit" };

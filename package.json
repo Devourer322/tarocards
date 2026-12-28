@@ -27,6 +27,8 @@
     "mobile:start": "npm --prefix mobile start",
     "mobile:android": "npm --prefix mobile run android",
     "mobile:apk": "npm --prefix mobile run android:apk",
+    "mobile:apk:release": "npm --prefix mobile run android:apk-release",
+    "mobile:aab:release": "npm --prefix mobile run android:aab-release",
     "mobile:install-debug": "npm --prefix mobile run android:install-debug",
     "brand:sync-icons": "node scripts/sync-brand-icons.mjs"
   },

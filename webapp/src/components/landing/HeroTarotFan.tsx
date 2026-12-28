@@ -27,9 +27,9 @@ const mobileFan: FanCardDef[] = [
     fanClass: "z-[2] -translate-x-1/2",
   },
   {
-    id: "sun",
-    src: ASSETS.tarot.major.sun,
-    label: "The Sun",
+    id: "fool",
+    src: ASSETS.tarot.major.fool,
+    label: "The Fool",
     fanClass:
       "z-[1] -translate-x-[calc(50%-26px)] rotate-[16deg] origin-bottom",
   },
@@ -51,9 +51,9 @@ const desktopFan: FanCardDef[] = [
     tall: true,
   },
   {
-    id: "sun",
-    src: ASSETS.tarot.major.sun,
-    label: "The Sun",
+    id: "fool",
+    src: ASSETS.tarot.major.fool,
+    label: "The Fool",
     fanClass: "z-[1] -ml-20 rotate-[14deg] origin-bottom sm:-ml-[4.5rem]",
     tall: true,
   },
