@@ -53,4 +53,9 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
     Bundle.main.url(forResource: "main", withExtension: "jsbundle")
     #endif
   }
+
+  /// App-local RCT module (не autolink) — нужен для цен StoreKit в Bridgeless.
+  @objc func extraModulesForBridge(_ bridge: RCTBridge!) -> [RCTBridgeModule]! {
+    [ArkanaStoreKitCatalog()]
+  }
 }

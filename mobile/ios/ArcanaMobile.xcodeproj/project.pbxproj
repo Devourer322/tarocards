@@ -11,6 +11,8 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
+		B2C3D4E61A68108700A75B9A /* ArkanaStoreKitCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E51A68108700A75B9A /* ArkanaStoreKitCatalog.swift */; };
+		B2C3D4E81A68108700A75B9A /* ArkanaStoreKitCatalog.m in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E71A68108700A75B9A /* ArkanaStoreKitCatalog.m */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		9A59F0FACD0A377D4CFC60C0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -25,6 +27,10 @@
 		5DCACB8F33CDC322A6C60F78 /* libPods-ArcanaMobile.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ArcanaMobile.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = ArcanaMobile/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = ArcanaMobile/SceneDelegate.swift; sourceTree = "<group>"; };
+		B2C3D4E51A68108700A75B9A /* ArkanaStoreKitCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ArkanaStoreKitCatalog.swift; path = ArcanaMobile/ArkanaStoreKitCatalog.swift; sourceTree = "<group>"; };
+		B2C3D4E71A68108700A75B9A /* ArkanaStoreKitCatalog.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = ArkanaStoreKitCatalog.m; path = ArcanaMobile/ArkanaStoreKitCatalog.m; sourceTree = "<group>"; };
+		B2C3D4E91A68108700A75B9A /* ArkanaStoreKitCatalog.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = ArkanaStoreKitCatalog.h; path = ArcanaMobile/ArkanaStoreKitCatalog.h; sourceTree = "<group>"; };
+		B2C3D4EB1A68108700A75B9A /* ArcanaMobile-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "ArcanaMobile-Bridging-Header.h"; path = ArcanaMobile/ArcanaMobile-Bridging-Header.h; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = ArcanaMobile/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -47,6 +53,10 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				761780EC2CA45674006654EE /* AppDelegate.swift */,
 				761780EE2CA45674006654EF /* SceneDelegate.swift */,
+				B2C3D4E51A68108700A75B9A /* ArkanaStoreKitCatalog.swift */,
+				B2C3D4E91A68108700A75B9A /* ArkanaStoreKitCatalog.h */,
+				B2C3D4E71A68108700A75B9A /* ArkanaStoreKitCatalog.m */,
+				B2C3D4EB1A68108700A75B9A /* ArcanaMobile-Bridging-Header.h */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
@@ -194,13 +204,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ArcanaMobile/Pods-ArcanaMobile-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ArcanaMobile/Pods-ArcanaMobile-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -237,13 +243,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ArcanaMobile/Pods-ArcanaMobile-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ArcanaMobile/Pods-ArcanaMobile-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -259,6 +261,8 @@
 			files = (
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 				761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */,
+				B2C3D4E61A68108700A75B9A /* ArkanaStoreKitCatalog.swift in Sources */,
+				B2C3D4E81A68108700A75B9A /* ArkanaStoreKitCatalog.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -292,6 +296,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.arkana;
 				PRODUCT_NAME = ArcanaMobile;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = "ArcanaMobile/ArcanaMobile-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -325,6 +330,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.arkana;
 				PRODUCT_NAME = ArcanaMobile;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = "ArcanaMobile/ArcanaMobile-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";

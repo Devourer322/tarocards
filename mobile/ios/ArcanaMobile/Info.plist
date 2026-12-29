@@ -34,6 +34,12 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Локальная сеть нужна для отладки: подключение к Metro на Mac при разработке приложения.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_react-native-packager._tcp</string>
+	</array>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
 	<key>RCTNewArchEnabled</key>

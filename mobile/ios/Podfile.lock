@@ -102,7 +102,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - NitroModules (0.31.2):
+  - NitroModules (0.37.2):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2607,7 +2607,7 @@ SPEC CHECKSUMS:
   GTMSessionFetcher: a6d2b2aa203485893d4511ff64642dc811f7c09f
   hermes-engine: 319297c29f3f1ae72ab9c015de2a23b212be4cc2
   NitroIap: 18a718d14d037f5573423a47f37c88501b7da5d3
-  NitroModules: a1f17f9efacc148d3279a92434fec8dde787edf7
+  NitroModules: baceb5811e5a0b53279cd4ea51efe56389b341a3
   openiap: 1577fa579bc793f97ce20215df8e6e82610af782
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   PromisesSwift: 217dea0fd5d2ad65222a109c48698add13cc1c5b
