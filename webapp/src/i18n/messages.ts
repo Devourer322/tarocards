@@ -50,6 +50,7 @@ export type Messages = {
   auth: {
     title: string;
     google: string;
+    apple: string;
     devLogin: string;
     databaseUnavailable: string;
     signInFailed: string;
@@ -175,6 +176,7 @@ const en: Messages = {
   auth: {
     title: "Sign in to save readings and continue your path",
     google: "Continue with Google",
+    apple: "Sign in with Apple",
     devLogin: "Dev login (local only)",
     databaseUnavailable:
       "PostgreSQL rejected the login or the schema is missing. In the dev log look for prisma \"Authentication failed\". Match DATABASE_URL with docker-compose (arcana/arcana), run npm run db:push, or reset the volume if the password in the volume is old. On Windows, port 5432 may be a different PostgreSQL instance.",
@@ -305,6 +307,7 @@ const ru: Messages = {
   auth: {
     title: "Войдите, чтобы сохранять расклады и продолжить путь",
     google: "Войти через Google",
+    apple: "Войти с Apple",
     devLogin: "Войти как тестовый пользователь (dev)",
     databaseUnavailable:
       "Не удалось сохранить пользователя в БД. В логе сервера обычно prisma «Authentication failed» — это отказ в логине/пароле, а не «Docker выключен». Сверьте DATABASE_URL с docker-compose (arcana/arcana), выполните npm run db:push в webapp. Если том старый: docker compose down -v и снова up. На Windows порт 5432 может занять другой PostgreSQL — тогда смените порт в compose и в URL.",

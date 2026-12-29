@@ -12,6 +12,10 @@ import { ApiError } from "@/lib/api/client";
 import { fetchPractices } from "@/lib/api/practices";
 import { deriveProfileStats, pickNextRecommendation } from "@/lib/profile/dashboard";
 import type { PublicPractice } from "@/lib/practices/types";
+import {
+  AppleSignInBrandButton,
+  GoogleSignInBrandButton,
+} from "@/components/auth/OAuthBrandButtons";
 import { useUserStore } from "@/store/user";
 
 function formatBirthDate(iso: string | null, locale: string): string | null {
@@ -34,7 +38,8 @@ export function ProfilePageClient() {
   const { locale, messages } = useI18n();
   const user = useUserStore((state) => state.user);
   const isLoadingUser = useUserStore((state) => state.isLoading);
-  const setAuthModalOpen = useUserStore((state) => state.setAuthModalOpen);
+  const beginGoogleSignIn = useUserStore((state) => state.beginGoogleSignIn);
+  const clearAuthError = useUserStore((state) => state.clearAuthError);
   const logout = useUserStore((state) => state.logout);
 
   const [practices, setPractices] = useState<PublicPractice[]>([]);
@@ -132,13 +137,16 @@ export function ProfilePageClient() {
           <p className="mt-6 font-display text-lg tracking-wide text-muted-foreground">
             {messages.profile.signInPrompt}
           </p>
-          <button
-            type="button"
-            className="btn-gold mt-8 w-full"
-            onClick={() => setAuthModalOpen(true)}
-          >
-            {messages.profile.signIn}
-          </button>
+          <div className="mt-8 w-full space-y-3 text-left">
+            <GoogleSignInBrandButton
+              label={messages.auth.google}
+              onClick={() => {
+                clearAuthError();
+                void beginGoogleSignIn();
+              }}
+            />
+            <AppleSignInBrandButton label={messages.auth.apple} disabled />
+          </div>
         </motion.div>
       )}
     </main>

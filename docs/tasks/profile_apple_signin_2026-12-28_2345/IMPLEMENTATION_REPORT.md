@@ -15,6 +15,11 @@
 | Тесты | `users-guest.test.ts` — кейс Apple |
 | Доки | `INDEX.md`, `docs/env.local.template` |
 
+## UI (бренд OAuth)
+
+- Mobile профиль: нативные `GoogleSigninButton` + `AppleButton` (`OAuthSignInButtons.tsx`)
+- Web: `OAuthBrandButtons.tsx` (логотипы Google/Apple, гайдлайны цветов); Apple на web пока `disabled` до NextAuth
+
 ## Не в scope (фаза 2)
 
 - NextAuth Apple и кнопка в `AuthModal` / web `/profile`

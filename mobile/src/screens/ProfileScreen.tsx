@@ -3,6 +3,7 @@ import appleAuth from '@invertase/react-native-apple-authentication';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { OAuthSignInButtons } from '../components/auth/OAuthSignInButtons';
 import { useAuth } from '../auth/AuthContext';
 import type { RootStackParamList } from '../navigation/types';
 
@@ -58,26 +59,12 @@ export function ProfileScreen() {
             История и доступ сохранятся на этом устройстве. Вход перенесёт гостевые результаты в
             ваш аккаунт.
           </Text>
-          <Pressable
-            style={styles.primaryButton}
-            onPress={() => void onSignIn('google')}
-            disabled={busy}
-          >
-            {busy ? (
-              <ActivityIndicator color="#1a1028" />
-            ) : (
-              <Text style={styles.primaryButtonText}>Войти через Google</Text>
-            )}
-          </Pressable>
-          {showAppleSignIn ? (
-            <Pressable
-              style={[styles.secondaryButton, styles.buttonSpacer]}
-              onPress={() => void onSignIn('apple')}
-              disabled={busy}
-            >
-              <Text style={styles.secondaryButtonText}>Войти через Apple</Text>
-            </Pressable>
-          ) : null}
+          <OAuthSignInButtons
+            showApple={showAppleSignIn}
+            busy={busy}
+            onGooglePress={() => void onSignIn('google')}
+            onApplePress={() => void onSignIn('apple')}
+          />
           {error ? <Text style={styles.error}>{error}</Text> : null}
         </View>
       ) : null}
@@ -123,21 +110,6 @@ const styles = StyleSheet.create({
   },
   cardTitle: { color: '#f5e6c8', fontSize: 16, fontWeight: '600', marginBottom: 8 },
   cardHint: { color: '#a894c9', fontSize: 14, lineHeight: 20, marginBottom: 16 },
-  primaryButton: {
-    backgroundColor: '#e8c547',
-    paddingVertical: 12,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
-  primaryButtonText: { color: '#1a1028', fontWeight: '600' },
-  secondaryButton: {
-    backgroundColor: '#f5f5f7',
-    paddingVertical: 12,
-    borderRadius: 10,
-    alignItems: 'center',
-  },
-  secondaryButtonText: { color: '#1a1028', fontWeight: '600' },
-  buttonSpacer: { marginTop: 10 },
   error: { marginTop: 12, color: '#ff8a8a' },
   linkRow: {
     marginTop: 20,
