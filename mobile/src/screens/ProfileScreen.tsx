@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import appleAuth from '@invertase/react-native-apple-authentication';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAuth } from '../auth/AuthContext';
@@ -7,7 +8,8 @@ import type { RootStackParamList } from '../navigation/types';
 
 export function ProfileScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { user, loading, isGuest, signInWithGoogle, signOut } = useAuth();
+  const { user, loading, isGuest, signInWithGoogle, signInWithApple, signOut } = useAuth();
+  const showAppleSignIn = Platform.OS === 'ios' && appleAuth.isSupported;
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -19,12 +21,16 @@ export function ProfileScreen() {
     );
   }
 
-  const onGoogle = async () => {
+  const onSignIn = async (provider: 'google' | 'apple') => {
     setError(null);
     setBusy(true);
 
     try {
-      await signInWithGoogle();
+      if (provider === 'google') {
+        await signInWithGoogle();
+      } else {
+        await signInWithApple();
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Ошибка входа');
     } finally {
@@ -49,16 +55,29 @@ export function ProfileScreen() {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Войти или привязать аккаунт</Text>
           <Text style={styles.cardHint}>
-            История и доступ сохранятся на этом устройстве. Вход через Google перенесёт гостевые
-            результаты в ваш аккаунт.
+            История и доступ сохранятся на этом устройстве. Вход перенесёт гостевые результаты в
+            ваш аккаунт.
           </Text>
-          <Pressable style={styles.primaryButton} onPress={() => void onGoogle()} disabled={busy}>
+          <Pressable
+            style={styles.primaryButton}
+            onPress={() => void onSignIn('google')}
+            disabled={busy}
+          >
             {busy ? (
               <ActivityIndicator color="#1a1028" />
             ) : (
               <Text style={styles.primaryButtonText}>Войти через Google</Text>
             )}
           </Pressable>
+          {showAppleSignIn ? (
+            <Pressable
+              style={[styles.secondaryButton, styles.buttonSpacer]}
+              onPress={() => void onSignIn('apple')}
+              disabled={busy}
+            >
+              <Text style={styles.secondaryButtonText}>Войти через Apple</Text>
+            </Pressable>
+          ) : null}
           {error ? <Text style={styles.error}>{error}</Text> : null}
         </View>
       ) : null}
@@ -111,6 +130,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   primaryButtonText: { color: '#1a1028', fontWeight: '600' },
+  secondaryButton: {
+    backgroundColor: '#f5f5f7',
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  secondaryButtonText: { color: '#1a1028', fontWeight: '600' },
+  buttonSpacer: { marginTop: 10 },
   error: { marginTop: 12, color: '#ff8a8a' },
   linkRow: {
     marginTop: 20,

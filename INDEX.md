@@ -85,7 +85,7 @@ arcana/
 - **Визуалы практик (таро/руны/нум/астро)** — [`mobile_reading_visuals_parity_2026-12-22_1133`](./docs/tasks/mobile_reading_visuals_parity_2026-12-22_1133/README.md)
 - **Премиум / free бейджи и лимиты** — `GET /api/readings/access`, бейдж **Plus**; IAP только Plus (1/3/6/12 мес.): [`mobile_plus_only_billing_2026-12-27_2015`](./docs/tasks/mobile_plus_only_billing_2026-12-27_2015/README.md), ранее [`mobile_premium_access_labels_2026-12-22_1546`](./docs/tasks/mobile_premium_access_labels_2026-12-22_1546/README.md)
 - **Обязательный онбординг** (дата/время, имя, профиль, карта дня) — [`mobile_onboarding_2026-12-23_1407`](./docs/tasks/mobile_onboarding_2026-12-23_1407/README.md), `PATCH /api/users/me`, `OnboardingScreen`
-- **Apple + Google sign-in (план)** — [`mobile_auth_apple_google_2026-12-23_1705`](./docs/tasks/mobile_auth_apple_google_2026-12-23_1705/README.md); Google mobile уже в коде, Apple — нет
+- **Apple + Google sign-in** — [`profile_apple_signin_2026-12-28_2345`](./docs/tasks/profile_apple_signin_2026-12-28_2345/README.md): mobile iOS профиль (оба провайдера), `POST /api/mobile/auth/apple`; webapp — только Google (фаза 2)
 - **In-app подписки Plus** — [`mobile_iap_premium_2026-12-23_1850`](./docs/tasks/mobile_iap_premium_2026-12-23_1850/README.md), экран `Premium`, `react-native-iap`, `POST /api/mobile/billing/verify`; **настройка Google Play Subscriptions:** [`google_play_subscriptions_setup_2026-12-27_2035`](./docs/tasks/google_play_subscriptions_setup_2026-12-27_2035/README.md); **release-подпись AAB:** [`google_play_release_signing_2026-12-27_2055`](./docs/tasks/google_play_release_signing_2026-12-27_2055/README.md)
 
 ## Infra

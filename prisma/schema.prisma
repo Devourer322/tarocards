@@ -38,6 +38,7 @@ model User {
   username          String     @unique
   email             String?    @unique
   googleId          String?    @unique @map("google_id")
+  appleId           String?    @unique @map("apple_id")
   avatarUrl         String?    @map("avatar_url")
   telegramId        String?    @unique @map("telegram_id")
   availablePractice Int               @default(2) @map("available_practice")

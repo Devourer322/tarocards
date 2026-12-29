@@ -112,6 +112,36 @@ export async function loginAsGuest(): Promise<MobileAuthResponse> {
   return data;
 }
 
+export async function loginWithAppleIdentityToken(
+  identityToken: string,
+  fullName?: { givenName?: string | null; familyName?: string | null },
+): Promise<MobileAuthResponse> {
+  const session = await loadSession();
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+
+  if (session?.accessToken) {
+    headers.Authorization = `Bearer ${session.accessToken}`;
+  }
+
+  const response = await fetchWithTimeout(`${API_BASE_URL}/api/mobile/auth/apple`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ identityToken, fullName }),
+  });
+
+  if (!response.ok) {
+    throw new ApiError(response.status, 'Apple login failed');
+  }
+
+  const data = (await response.json()) as MobileAuthResponse;
+  await saveSession({
+    accessToken: data.accessToken,
+    refreshToken: data.refreshToken,
+  });
+
+  return data;
+}
+
 export async function loginWithGoogleIdToken(idToken: string): Promise<MobileAuthResponse> {
   const session = await loadSession();
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };

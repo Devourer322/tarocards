@@ -17,7 +17,14 @@ import {
   configureGoogleSignIn,
   isGoogleSignInConfigured,
 } from './configureGoogleSignIn';
-import { getMe, loginAsGuest, loginWithGoogleIdToken, logoutMobile } from '../api/client';
+import appleAuth from '@invertase/react-native-apple-authentication';
+import {
+  getMe,
+  loginAsGuest,
+  loginWithAppleIdentityToken,
+  loginWithGoogleIdToken,
+  logoutMobile,
+} from '../api/client';
 import type { PublicUser } from '../api/types';
 import { clearSession, loadSession } from './tokenStorage';
 
@@ -27,6 +34,7 @@ type AuthState = {
   bootError: string | null;
   isGuest: boolean;
   signInWithGoogle: () => Promise<void>;
+  signInWithApple: () => Promise<void>;
   signOut: () => Promise<void>;
   refreshUser: () => Promise<void>;
   applyUser: (user: PublicUser) => void;
@@ -134,6 +142,35 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setBootError(null);
   }, []);
 
+  const signInWithApple = useCallback(async () => {
+    if (Platform.OS !== 'ios' || !appleAuth.isSupported) {
+      throw new Error('Вход через Apple доступен только на iOS');
+    }
+
+    try {
+      const result = await appleAuth.performRequest({
+        requestedOperation: appleAuth.Operation.LOGIN,
+        requestedScopes: [appleAuth.Scope.EMAIL, appleAuth.Scope.FULL_NAME],
+      });
+
+      const identityToken = result.identityToken;
+
+      if (!identityToken) {
+        throw new Error('Apple не выдал identityToken');
+      }
+
+      const auth = await loginWithAppleIdentityToken(identityToken, result.fullName ?? undefined);
+      setUser(auth.user);
+      setBootError(null);
+    } catch (e) {
+      if (e && typeof e === 'object' && 'code' in e && e.code === appleAuth.Error.CANCELED) {
+        throw new Error('Вход через Apple отменён');
+      }
+
+      throw e;
+    }
+  }, []);
+
   const signOut = useCallback(async () => {
     await logoutMobile();
 
@@ -156,11 +193,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       bootError,
       isGuest,
       signInWithGoogle,
+      signInWithApple,
       signOut,
       refreshUser,
       applyUser,
     }),
-    [user, loading, bootError, isGuest, signInWithGoogle, signOut, refreshUser, applyUser],
+    [
+      user,
+      loading,
+      bootError,
+      isGuest,
+      signInWithGoogle,
+      signInWithApple,
+      signOut,
+      refreshUser,
+      applyUser,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

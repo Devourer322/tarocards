@@ -38,7 +38,7 @@ function mapSessionToUser(session: Session): PublicUser | null {
     birthTimeApprox: null,
     onboardingCompletedAt: null,
     createdAt,
-    isGuest: isGuestUser({ email, googleId, telegramId }),
+    isGuest: isGuestUser({ email, googleId, appleId: null, telegramId }),
   };
 }
 

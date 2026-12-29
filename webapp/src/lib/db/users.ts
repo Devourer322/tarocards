@@ -20,8 +20,10 @@ export type PublicUser = {
   isGuest: boolean;
 };
 
-export function isGuestUser(user: Pick<User, "email" | "googleId" | "telegramId">): boolean {
-  return !user.googleId && !user.email && !user.telegramId;
+export function isGuestUser(
+  user: Pick<User, "email" | "googleId" | "appleId" | "telegramId">,
+): boolean {
+  return !user.googleId && !user.appleId && !user.email && !user.telegramId;
 }
 
 function mapSubscriptionPlan(plan: SubscriptionPlan | string | undefined): PublicSubscriptionPlan {
@@ -37,6 +39,12 @@ export type GoogleUserInput = {
   email: string | null;
   name: string;
   avatarUrl: string | null;
+};
+
+export type AppleUserInput = {
+  appleId: string;
+  email: string | null;
+  name: string;
 };
 
 export type TelegramUserInput = {
@@ -267,6 +275,64 @@ export async function authenticateGoogleForMobile(
   return findOrCreateGoogleUser(input);
 }
 
+export async function authenticateAppleForMobile(
+  linkedGuestUserId: string | null,
+  input: AppleUserInput,
+): Promise<User> {
+  if (linkedGuestUserId) {
+    const guest = await getUserById(linkedGuestUserId);
+
+    if (guest && isGuestUser(guest)) {
+      const existingByApple = await prisma.user.findUnique({
+        where: { appleId: input.appleId },
+      });
+
+      if (existingByApple && existingByApple.id !== guest.id) {
+        await mergeGuestIntoUser(guest.id, existingByApple.id);
+
+        return prisma.user.update({
+          where: { id: existingByApple.id },
+          data: {
+            email: input.email ?? existingByApple.email,
+          },
+        });
+      }
+
+      if (input.email) {
+        const existingByEmail = await prisma.user.findUnique({
+          where: { email: input.email },
+        });
+
+        if (existingByEmail && existingByEmail.id !== guest.id) {
+          await mergeGuestIntoUser(guest.id, existingByEmail.id);
+
+          return prisma.user.update({
+            where: { id: existingByEmail.id },
+            data: {
+              appleId: input.appleId,
+            },
+          });
+        }
+      }
+
+      const username = guest.username.startsWith("Гость")
+        ? await generateUniqueUsername(input.name)
+        : guest.username;
+
+      return prisma.user.update({
+        where: { id: guest.id },
+        data: {
+          username,
+          email: input.email ?? guest.email,
+          appleId: input.appleId,
+        },
+      });
+    }
+  }
+
+  return findOrCreateAppleUser(input);
+}
+
 export async function findOrCreateGoogleUser(input: GoogleUserInput): Promise<User> {
   const existingByGoogle = await prisma.user.findUnique({
     where: { googleId: input.googleId },
@@ -306,6 +372,46 @@ export async function findOrCreateGoogleUser(input: GoogleUserInput): Promise<Us
       email: input.email,
       googleId: input.googleId,
       avatarUrl: input.avatarUrl,
+    },
+  });
+}
+
+export async function findOrCreateAppleUser(input: AppleUserInput): Promise<User> {
+  const existingByApple = await prisma.user.findUnique({
+    where: { appleId: input.appleId },
+  });
+
+  if (existingByApple) {
+    return prisma.user.update({
+      where: { id: existingByApple.id },
+      data: {
+        email: input.email ?? existingByApple.email,
+      },
+    });
+  }
+
+  if (input.email) {
+    const existingByEmail = await prisma.user.findUnique({
+      where: { email: input.email },
+    });
+
+    if (existingByEmail) {
+      return prisma.user.update({
+        where: { id: existingByEmail.id },
+        data: {
+          appleId: input.appleId,
+        },
+      });
+    }
+  }
+
+  const username = await generateUniqueUsername(input.name);
+
+  return prisma.user.create({
+    data: {
+      username,
+      email: input.email,
+      appleId: input.appleId,
     },
   });
 }
